@@ -54,11 +54,14 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row md:justify-between gap-10">
             {/* NAVIGATE Column */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-semibold tracking-wider text-muted uppercase">
+              <p
+                id="footer-navigate-label"
+                className="text-xs font-semibold tracking-wider text-muted uppercase"
+              >
                 Navigate
-              </h3>
+              </p>
               <nav
-                aria-label="Footer navigation"
+                aria-labelledby="footer-navigate-label"
                 className="flex flex-wrap gap-x-4 gap-y-2"
               >
                 {NAV_LINKS.map((link) => (
@@ -78,10 +81,16 @@ export default function Footer() {
 
             {/* CONNECT Column */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-semibold tracking-wider text-muted uppercase">
+              <p
+                id="footer-connect-label"
+                className="text-xs font-semibold tracking-wider text-muted uppercase"
+              >
                 Connect
-              </h3>
-              <div className="grid grid-cols-3 gap-2">
+              </p>
+              <nav
+                aria-labelledby="footer-connect-label"
+                className="grid grid-cols-3 gap-2"
+              >
                 {SOCIAL_LINKS.map((social) => (
                   <a
                     key={social.platform}
@@ -111,7 +120,7 @@ export default function Footer() {
                     )}
                   </a>
                 ))}
-              </div>
+              </nav>
             </div>
           </div>
 
