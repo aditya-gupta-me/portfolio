@@ -2,7 +2,7 @@
 
 Personal portfolio and technical writing showcase for Aditya Gupta, built with Next.js 15, React 19, TypeScript, and Tailwind CSS.
 
-**Live Site:** [https://adityaguptadev.me](https://adityaguptadev.me)
+**Live Site:** [https://adityagupta.me](https://adityagupta.me)
 
 ---
 
@@ -49,9 +49,9 @@ All routes are prerendered as static HTML at build time (`output: export` compat
 Server Components are utilized across all layout and route containers to minimize client bundle overhead (~102 kB shared initial JS). Client-side execution (`'use client'`) is isolated to specific interactive leaves:
 - Header theme toggle (`next-themes`)
 - Copy-to-clipboard interactions (`CopyButton.tsx`)
-- Accordion expand/collapse (`WorkEntryCollapsible.tsx`; `WorkEntryCard.tsx` is a Server Component)
 - Scroll reveal animations (`useInView.ts` + `AnimatedSection.tsx`)
 - Viewport scroll depth tracking (`ScrollDepthTracker.tsx`)
+- Tracked links (`TrackedLink.tsx`)
 
 ### 3. Decoupled Data Layer
 Content is separated from presentation logic. Data files in `data/` act as typed single sources of truth:
@@ -64,6 +64,20 @@ Content is separated from presentation logic. Data files in `data/` act as typed
 - **Theme Handling:** Defaults to `light` mode with `dark` mode support. The `disableTransitionOnChange` prop prevents CSS transition flashes during theme switches.
 - **Icon Sizing Standardization:** Boxicons font glyphs (`text-xl`, 20px bounding box) are optically paired with Simple Icons SVGs wrapped in `w-5 h-5` flex containers with `w-[14px] h-[14px]` paths to maintain consistent visual alignment across all surfaces.
 - **Accessibility:** Includes skip-to-content links, explicit ARIA attributes, semantic landmarks, and full respect for `prefers-reduced-motion` preferences.
+
+### Typography
+Defined in `tailwind.config.js` and `app/globals.css`:
+
+| Role | Size / line height | Weight | Color |
+| --- | --- | --- | --- |
+| Page title (`h1`) | `24px` (`text-2xl`) | Bold | Foreground |
+| Section heading (`h2`) | `18px` (`text-lg`) | Semibold | Foreground |
+| Item title (`h3`) | `15px` (`text-[15px]`) | Semibold | Foreground |
+| Lead (tagline, project pitch) | `16px` / `1.5` (`text-base leading-normal`) | Medium (tagline) / Normal (pitch) | Foreground / `text-body` |
+| Subtitle (role line) | `14px` (`text-sm`) | Normal | `text-body` |
+| Body (descriptions, bullets, summaries, overviews) | `14px` / `1.625` (`text-sm leading-relaxed`) | Normal | `text-body` |
+| Meta (dates, workplace, `year · status`, scope, stack, labels, heading links, availability) | `13px` / `20px` (`text-meta`) | Normal | `text-muted` |
+| Chips | `12px` (`text-xs`) | Medium | `text-muted` |
 
 ### 5. SEO & Structured Data
 - Root layout defines base OpenGraph, Twitter card metadata, and Schema.org `Person` JSON-LD structured data.
@@ -97,7 +111,7 @@ portfolio/
 │   ├── skills/
 │   │   └── page.tsx             # Categorized skill directory
 │   └── work/
-│       └── page.tsx             # Work history with expandable entries
+│       └── page.tsx             # Work history page
 ├── components/                  # Reusable UI components
 │   ├── AnimatedSection.tsx      # Viewport reveal wrapper
 │   ├── CopyButton.tsx           # Clipboard copy button with status indicator
@@ -112,8 +126,7 @@ portfolio/
 │   ├── TechStrip.tsx                # Technology pill strip with link to skills
 │   ├── ThemeProvider.tsx            # Next-themes client wrapper
 │   ├── TrackedLink.tsx              # Client link with event tracking
-│   ├── WorkEntryCard.tsx            # Server Component work experience card
-│   └── WorkEntryCollapsible.tsx     # Client expand/collapse wrapper for work entries
+│   └── WorkEntryCard.tsx            # Server Component work experience card
 ├── data/                        # Typed data collections (Source of Truth)
 │   ├── blog.ts
 │   ├── projects.ts

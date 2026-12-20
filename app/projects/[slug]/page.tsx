@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -12,9 +14,7 @@ import { ArchitectureSection } from '@/components/project/ArchitectureSection';
 import { DecisionsSection } from '@/components/project/DecisionsSection';
 import { ProjectCta } from '@/components/project/ProjectCta';
 import { projects } from '@/data/projects';
-
-const SITE_URL = 'https://adityaguptadev.me';
-const SITE_AUTHOR = 'Aditya Gupta';
+import { SITE_AUTHOR, SITE_URL } from '@/lib/site';
 
 // Pre-render all slugs at build time
 export async function generateStaticParams() {
@@ -33,7 +33,12 @@ export async function generateMetadata({
 
   const canonicalPath = `/projects/${project.slug}`;
   const heroImage = project.images?.[0];
+  const heroExists = Boolean(
+    heroImage && fs.existsSync(path.join(process.cwd(), 'public', heroImage))
+  );
   const heroAlt = project.heroAlt ?? `${project.title}: ${project.description}`;
+  const ogImageUrl = heroExists && heroImage ? heroImage : '/opengraph-image';
+  const twImageUrl = heroExists && heroImage ? heroImage : '/twitter-image';
 
   return {
     title: project.title,
@@ -46,15 +51,13 @@ export async function generateMetadata({
       description: project.description,
       url: canonicalPath,
       type: 'article',
-      images: heroImage
-        ? [{ url: heroImage, width: 1200, height: 630, alt: heroAlt }]
-        : [],
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: heroAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title: project.title,
       description: project.description,
-      images: heroImage ? [heroImage] : [],
+      images: [twImageUrl],
     },
   };
 }
@@ -120,7 +123,7 @@ export default async function ProjectPage({
 
         {/* 4. Overview */}
         <ProjectSection title="Overview">
-          <div className="space-y-4 text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
+          <div className="space-y-4 text-sm text-body leading-relaxed max-w-[68ch] text-pretty">
             {project.fullDescription.split('\n\n').map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
@@ -130,7 +133,7 @@ export default async function ProjectPage({
         {/* 5. What I built */}
         {project.highlights.length > 0 && (
           <ProjectSection title="What I built">
-            <ul className="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
+            <ul className="list-disc pl-5 space-y-2 text-sm text-body leading-relaxed max-w-[68ch] text-pretty">
               {project.highlights.map((highlight, i) => (
                 <li key={i}>{highlight}</li>
               ))}
@@ -151,7 +154,7 @@ export default async function ProjectPage({
         {/* 8. Results (renders only when present) */}
         {project.results && project.results.length > 0 && (
           <ProjectSection title="Results">
-            <ul className="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
+            <ul className="list-disc pl-5 space-y-2 text-sm text-body leading-relaxed max-w-[68ch] text-pretty">
               {project.results.map((result, i) => (
                 <li key={i}>{result}</li>
               ))}

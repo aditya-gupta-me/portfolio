@@ -1,6 +1,7 @@
 import Link from "next/link";
 import PageContainer from "./PageContainer";
 import { siX } from "simple-icons";
+import { profile } from "@/data/profile";
 
 const NAV_LINKS = [
   { label: "Home", route: "/" },
@@ -11,36 +12,14 @@ const NAV_LINKS = [
   { label: "Skills", route: "/skills" },
 ];
 
-const SOCIAL_LINKS = [
+const FOOTER_SOCIAL_LINKS = [
+  ...profile.socials,
   {
-    platform: "GitHub",
-    icon: "bxl-github",
-    url: "https://github.com/aditya-gupta-me",
-  },
-  {
-    platform: "X",
-    icon: "bxl-twitter",
-    url: "https://x.com/heytheadee",
-  },
-  {
-    platform: "LinkedIn",
-    icon: "bxl-linkedin",
-    url: "https://linkedin.com/in/aditya-gupta-irl",
-  },
-  {
-    platform: "Medium",
-    icon: "bxl-medium",
-    url: "https://medium.com/@aditya-gupta-dev",
-  },
-  {
-    platform: "Stack Overflow",
-    icon: "bxl-stack-overflow",
-    url: "https://stackoverflow.com/users/19718063/haptic?tab=profile",
-  },
-  {
-    platform: "Email",
+    label: "Email",
     icon: "bx-envelope",
-    url: "mailto:aditya.gupta.leads@gmail.com",
+    href: `mailto:${profile.email}`,
+    platform: "email",
+    ariaLabel: "Email",
   },
 ];
 
@@ -54,11 +33,14 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row md:justify-between gap-10">
             {/* NAVIGATE Column */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-semibold tracking-wider text-muted uppercase">
+              <p
+                id="footer-navigate-label"
+                className="text-xs font-semibold tracking-wider text-muted uppercase"
+              >
                 Navigate
-              </h3>
+              </p>
               <nav
-                aria-label="Footer navigation"
+                aria-labelledby="footer-navigate-label"
                 className="flex flex-wrap gap-x-4 gap-y-2"
               >
                 {NAV_LINKS.map((link) => (
@@ -78,23 +60,29 @@ export default function Footer() {
 
             {/* CONNECT Column */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-semibold tracking-wider text-muted uppercase">
+              <p
+                id="footer-connect-label"
+                className="text-xs font-semibold tracking-wider text-muted uppercase"
+              >
                 Connect
-              </h3>
-              <div className="grid grid-cols-3 gap-2">
-                {SOCIAL_LINKS.map((social) => (
+              </p>
+              <nav
+                aria-labelledby="footer-connect-label"
+                className="grid grid-cols-3 gap-2"
+              >
+                {FOOTER_SOCIAL_LINKS.map((social) => (
                   <a
-                    key={social.platform}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.platform}
+                    key={social.label}
+                    href={social.href}
+                    target={social.href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel={social.href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                    aria-label={social.label}
                     className="flex items-center justify-center w-10 h-10 rounded-lg border border-black/10 dark:border-white/10 text-muted hover:bg-black/5 dark:hover:bg-white/5 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30 transition-all overflow-hidden"
                     data-umami-event="social_clicked"
-                    data-umami-event-platform={social.platform.toLowerCase().replace(' ', '')}
+                    data-umami-event-platform={social.platform}
                     data-umami-event-location="footer"
                   >
-                    {social.platform === "X" ? (
+                    {social.label === "X" ? (
                       <span className="inline-flex items-center justify-center w-5 h-5">
                         <svg
                           role="img"
@@ -111,7 +99,7 @@ export default function Footer() {
                     )}
                   </a>
                 ))}
-              </div>
+              </nav>
             </div>
           </div>
 

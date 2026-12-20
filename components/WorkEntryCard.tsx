@@ -56,15 +56,15 @@ export default function WorkEntryCard({
             </Heading>
             {isCurrent && <StatusBadge />}
           </div>
-          <p className="text-sm font-medium text-black/75 dark:text-white/75">
+          <p className="text-sm font-normal text-body">
             {formatRole(entry)}
           </p>
           {entry.scope && (
-            <p className="text-sm text-muted">{entry.scope}</p>
+            <p className="text-meta text-muted">{entry.scope}</p>
           )}
         </div>
 
-        <div className="flex flex-col gap-0.5 text-sm text-muted sm:text-right">
+        <div className="flex flex-col gap-0.5 text-meta text-muted sm:text-right">
           <p className="tabular-nums whitespace-nowrap">
             <time dateTime={entry.startDate}>
               {formatYearMonth(entry.startDate)}
@@ -83,7 +83,7 @@ export default function WorkEntryCard({
       </div>
 
       {entry.summary && (
-        <p className="mt-3 text-sm text-black/80 dark:text-white/80 leading-relaxed max-w-[68ch] text-pretty">
+        <p className="mt-3 text-sm text-body leading-relaxed max-w-[68ch] text-pretty">
           {entry.summary}
         </p>
       )}
@@ -93,7 +93,7 @@ export default function WorkEntryCard({
           {entry.accomplishments.length > 0 && (
             <ul
               aria-label={`Accomplishments at ${entry.company}`}
-              className="list-disc pl-5 space-y-2 text-sm text-black/75 dark:text-white/75 leading-relaxed max-w-[68ch]"
+              className="list-disc pl-5 space-y-2 text-sm text-body leading-relaxed max-w-[68ch]"
             >
               {entry.accomplishments.map((accomplishment, index) => (
                 <li key={index} className="text-pretty">

@@ -4,7 +4,12 @@ export default {
   darkMode: "class",
   theme: {
     extend: {
+      // Typography roles documented in README.md#typography
+      fontSize: {
+        meta: ["13px", { lineHeight: "20px" }],
+      },
       colors: {
+        body: "var(--color-body)",
         muted: "var(--color-muted)",
         primary: {
           50: "#faf5ff",

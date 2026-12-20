@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import PageContainer from '@/components/PageContainer';
 import { AnimatedSection } from '@/components/AnimatedSection';
 import { blogPosts, type BlogPost } from '@/data/blog';
+import { createPageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Writing',
   description:
     'Technical articles on full-stack development, software architecture, and things I learn building real projects.',
-};
+  path: '/blog',
+});
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString('en-GB', {

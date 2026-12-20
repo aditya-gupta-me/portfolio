@@ -34,13 +34,18 @@ export const skills: SkillEntry[] = [
   { name: 'Express', slug: 'express', category: 'backend', primary: true },
   { name: 'Bun', slug: 'bun', category: 'backend', primary: false },
   { name: 'Zod', slug: 'zod', category: 'backend', primary: false },
+  { name: 'Better Auth', slug: 'betterauth', category: 'backend', primary: false },
+  { name: 'Turborepo', slug: 'turborepo', category: 'backend', primary: false },
   { name: 'FastAPI', slug: 'fastapi', category: 'backend', primary: false },
   { name: 'Nginx', slug: 'nginx', category: 'backend', primary: false },
+  { name: 'RabbitMQ', slug: 'rabbitmq', category: 'backend', primary: false },
+
 
   // Database
   { name: 'PostgreSQL', slug: 'postgresql', category: 'database', primary: true },
   { name: 'MongoDB', slug: 'mongodb', category: 'database', primary: false },
   { name: 'Prisma', slug: 'prisma', category: 'database', primary: false },
+  { name: 'Redis', slug: 'redis', category: 'database', primary: false },
 
   // Tools
   { name: 'Docker', slug: 'docker', category: 'tools', primary: false },

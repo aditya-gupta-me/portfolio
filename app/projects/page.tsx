@@ -1,18 +1,14 @@
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import PageContainer from '@/components/PageContainer';
+import ProjectRow from '@/components/ProjectRow';
 import { projects } from '@/data/projects';
+import { createPageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Projects',
   description: "A showcase of things I've built — web apps, tools, and experiments.",
-  alternates: { canonical: '/projects' },
-  openGraph: {
-    title: 'Projects',
-    description: "A showcase of things I've built — web apps, tools, and experiments.",
-    url: '/projects',
-  },
-};
+  path: '/projects',
+});
 
 export default function ProjectsPage() {
   const sortedProjects = [...projects].sort((a, b) => b.year - a.year);
@@ -48,42 +44,7 @@ export default function ProjectsPage() {
           <div className="flex flex-col">
             {sortedProjects.map((project, index) => (
               <div key={project.slug} className="animate-fade-up" style={{ animationDelay: `${(index + 1) * 80}ms` }}>
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="group block py-4 px-4 -mx-4 rounded-lg hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition-colors"
-                  data-umami-event="project_viewed"
-                  data-umami-event-slug={project.slug}
-                  data-umami-event-status={project.status}
-                  data-umami-event-source="projects_list"
-                >
-                  <div className="flex justify-between items-start gap-4 mb-1">
-                    <h2 className="text-sm font-semibold text-black/70 dark:text-white/70 group-hover:text-black dark:group-hover:text-white transition-colors">
-                      {project.title}
-                    </h2>
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="flex items-center gap-1.5 text-xs text-muted">
-                        {project.year}
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${project.status === 'live'
-                            ? 'bg-green-500'
-                            : project.status === 'in-progress'
-                              ? 'bg-amber-400'
-                              : 'bg-black/30 dark:bg-white/30'
-                            }`}
-                          aria-hidden="true"
-                        />
-                        <span className="sr-only">{project.status}</span>
-                      </span>
-                      <i className="bx bx-right-arrow-alt text-muted opacity-0 group-hover:opacity-100 transition-opacity"></i>
-                    </div>
-                  </div>
-                  <p className="text-xs text-muted mb-2">
-                    {project.description}
-                  </p>
-                  <p className="text-xs text-muted">
-                    {project.tech.join(' · ')}
-                  </p>
-                </Link>
+                <ProjectRow project={project} headingLevel={2} source="projects_list" />
                 {index < sortedProjects.length - 1 && (
                   <hr className="border-black/10 dark:border-white/10" />
                 )}

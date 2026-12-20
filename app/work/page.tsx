@@ -4,20 +4,15 @@ import PageContainer from "@/components/PageContainer";
 import WorkEntryCard from "@/components/WorkEntryCard";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { formatRole, workExperiences } from "@/data/work";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Work Experience",
   description:
     "A full overview of my professional work experience, roles, and the technologies I have worked with.",
-  alternates: { canonical: "/work" },
-  openGraph: {
-    title: "Work Experience",
-    description:
-      "A full overview of my professional work experience, roles, and the technologies I have worked with.",
-    url: "https://adityaguptadev.me/work",
-    type: "profile",
-  },
-};
+  path: "/work",
+  type: "profile",
+});
 
 export default function WorkPage() {
   const jsonLd = {
@@ -51,7 +46,7 @@ export default function WorkPage() {
             </h1>
             <Link
               href="/resume"
-              className="text-sm text-muted hover:text-black dark:hover:text-white underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:decoration-black/50 dark:hover:decoration-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] rounded-sm transition-colors whitespace-nowrap"
+              className="text-meta text-muted hover:text-black dark:hover:text-white underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:decoration-black/50 dark:hover:decoration-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] rounded-sm transition-colors whitespace-nowrap"
               data-umami-event="nav_clicked"
               data-umami-event-destination="resume"
               data-umami-event-location="work_page"
