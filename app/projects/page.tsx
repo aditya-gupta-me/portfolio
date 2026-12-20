@@ -14,6 +14,12 @@ export const metadata: Metadata = {
   },
 };
 
+const STATUS_LABEL: Record<'live' | 'in-progress' | 'archived', string> = {
+  live: 'Live',
+  'in-progress': 'In Progress',
+  archived: 'Archived',
+};
+
 export default function ProjectsPage() {
   const sortedProjects = [...projects].sort((a, b) => b.year - a.year);
 
@@ -62,7 +68,6 @@ export default function ProjectsPage() {
                     </h2>
                     <div className="flex items-center gap-2 flex-shrink-0">
                       <span className="flex items-center gap-1.5 text-xs text-muted">
-                        {project.year}
                         <span
                           className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${project.status === 'live'
                             ? 'bg-green-500'
@@ -72,7 +77,7 @@ export default function ProjectsPage() {
                             }`}
                           aria-hidden="true"
                         />
-                        <span className="sr-only">{project.status}</span>
+                        {project.year} · {STATUS_LABEL[project.status]}
                       </span>
                       <i className="bx bx-right-arrow-alt text-muted opacity-0 group-hover:opacity-100 transition-opacity"></i>
                     </div>

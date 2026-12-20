@@ -63,13 +63,13 @@ export function ProjectHeader({ project }: { project: ProjectEntry }) {
       )}
 
       {hasLinks && (
-        <div className="flex flex-wrap gap-3 pt-1">
+        <div className="flex flex-wrap gap-2.5 pt-1">
           {hasLiveLink && project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-4 py-1.5 text-xs rounded-full border border-black/15 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a]"
+              className="inline-flex items-center justify-center gap-1 h-9 px-3.5 text-xs font-medium rounded-full bg-black text-white dark:bg-white dark:text-black hover:bg-black/85 dark:hover:bg-white/85 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a]"
               data-umami-event="project_cta_clicked"
               data-umami-event-slug={project.slug}
               data-umami-event-cta_type={isPackageUrl(project.liveUrl) ? 'view_package' : 'view_live'}
@@ -83,7 +83,7 @@ export function ProjectHeader({ project }: { project: ProjectEntry }) {
               href={project.repoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-4 py-1.5 text-xs rounded-full border border-black/15 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a]"
+              className="inline-flex items-center justify-center gap-1 h-9 px-3.5 text-xs font-medium rounded-full border border-black/15 dark:border-white/15 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a]"
               data-umami-event="project_cta_clicked"
               data-umami-event-slug={project.slug}
               data-umami-event-cta_type="github"
