@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { profile } from "@/data/profile";
-import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 interface PageMetadataOptions {
   title?: string;
@@ -28,21 +27,11 @@ export function createPageMetadata({
       description,
       url: path,
       type,
-      images: [
-        {
-          url: DEFAULT_OG_IMAGE,
-          width: 1200,
-          height: 630,
-          alt: ogTitle,
-          type: "image/png",
-        },
-      ],
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
       description,
-      images: [DEFAULT_OG_IMAGE],
     },
   };
 }

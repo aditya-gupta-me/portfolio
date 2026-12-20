@@ -55,16 +55,6 @@ export const metadata: Metadata = {
     description: profile.metaDescription,
     siteName: SITE_NAME,
     locale: "en_US",
-    // TODO: create /public/og-image.png at 1200x630px
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: profile.title,
-        type: "image/png",
-      },
-    ],
     type: "website",
   },
   twitter: {
@@ -73,14 +63,6 @@ export const metadata: Metadata = {
     creator: "@heytheadee",
     title: profile.title,
     description: profile.metaDescription,
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: profile.title,
-      },
-    ],
   },
 };
 
