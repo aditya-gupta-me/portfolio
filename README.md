@@ -65,6 +65,20 @@ Content is separated from presentation logic. Data files in `data/` act as typed
 - **Icon Sizing Standardization:** Boxicons font glyphs (`text-xl`, 20px bounding box) are optically paired with Simple Icons SVGs wrapped in `w-5 h-5` flex containers with `w-[14px] h-[14px]` paths to maintain consistent visual alignment across all surfaces.
 - **Accessibility:** Includes skip-to-content links, explicit ARIA attributes, semantic landmarks, and full respect for `prefers-reduced-motion` preferences.
 
+### Typography
+Defined in `tailwind.config.js` and `app/globals.css`:
+
+| Role | Size / line height | Weight | Color |
+| --- | --- | --- | --- |
+| Page title (`h1`) | `24px` (`text-2xl`) | Bold | Foreground |
+| Section heading (`h2`) | `18px` (`text-lg`) | Semibold | Foreground |
+| Item title (`h3`) | `15px` (`text-[15px]`) | Semibold | Foreground |
+| Lead (tagline, project pitch) | `16px` / `1.5` (`text-base leading-normal`) | Medium (tagline) / Normal (pitch) | Foreground / `text-body` |
+| Subtitle (role line) | `14px` (`text-sm`) | Normal | `text-body` |
+| Body (descriptions, bullets, summaries, overviews) | `14px` / `1.625` (`text-sm leading-relaxed`) | Normal | `text-body` |
+| Meta (dates, workplace, `year · status`, scope, stack, labels, heading links, availability) | `13px` / `20px` (`text-meta`) | Normal | `text-muted` |
+| Chips | `12px` (`text-xs`) | Medium | `text-muted` |
+
 ### 5. SEO & Structured Data
 - Root layout defines base OpenGraph, Twitter card metadata, and Schema.org `Person` JSON-LD structured data.
 - Project detail routes dynamically inject per-page canonical URLs, OpenGraph/Twitter tags, and `SoftwareSourceCode` JSON-LD via `generateMetadata()` and server rendering. Each project page renders the title, status badge, pitch, meta line, links, and text-only `TechChip` stack above the hero image, followed by `Overview`, `What I built`, and conditional `Architecture`, `Technical decisions`, and `Results` sections.
