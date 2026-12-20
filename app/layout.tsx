@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import ThemeProvider from "@/components/ThemeProvider";
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { profile } from "@/data/profile";
 import { SITE_AUTHOR, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const neueHaas = localFont({
@@ -26,11 +27,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Aditya Gupta — Full Stack Developer",
+    default: profile.title,
     template: "%s | Aditya Gupta",
   },
-  description:
-    "Full Stack Developer building production-ready web applications with TypeScript, React, Next.js, Node.js, and PostgreSQL. Based in India, open to opportunities.",
+  description: profile.metaDescription,
   authors: [{ name: SITE_AUTHOR, url: SITE_URL }],
   creator: SITE_AUTHOR,
   robots: {
@@ -51,9 +51,8 @@ export const metadata: Metadata = {
     apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
-    title: "Aditya Gupta — Full Stack Developer",
-    description:
-      "Full Stack Developer building production-ready web applications with TypeScript, React, Next.js, Node.js, and PostgreSQL. Based in India, open to opportunities.",
+    title: profile.title,
+    description: profile.metaDescription,
     siteName: SITE_NAME,
     locale: "en_US",
     // TODO: create /public/og-image.png at 1200x630px
@@ -62,7 +61,7 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Aditya Gupta — Full Stack Developer",
+        alt: profile.title,
         type: "image/png",
       },
     ],
@@ -72,15 +71,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@heytheadee",
     creator: "@heytheadee",
-    title: "Aditya Gupta — Full Stack Developer",
-    description:
-      "Full Stack Developer building production-ready web applications with TypeScript, React, Next.js, Node.js, and PostgreSQL. Based in India, open to opportunities.",
+    title: profile.title,
+    description: profile.metaDescription,
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Aditya Gupta — Full Stack Developer",
+        alt: profile.title,
       },
     ],
   },
@@ -96,12 +94,8 @@ export default function RootLayout({
     "@type": "Person",
     name: SITE_AUTHOR,
     url: SITE_URL,
-    jobTitle: "Full Stack Developer",
-    sameAs: [
-      "https://github.com/YOUR_GITHUB_USERNAME", // TODO: replace YOUR_GITHUB_USERNAME
-      "https://linkedin.com/in/YOUR_LINKEDIN", // TODO: replace YOUR_LINKEDIN
-      "https://twitter.com/heytheadee",
-    ],
+    jobTitle: profile.jobTitle,
+    sameAs: profile.socials.map((s) => s.href),
     knowsAbout: [
       "TypeScript",
       "React",

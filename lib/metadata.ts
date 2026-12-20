@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { profile } from "@/data/profile";
 import { DEFAULT_OG_IMAGE } from "@/lib/site";
 
 interface PageMetadataOptions {
@@ -14,7 +15,7 @@ export function createPageMetadata({
   path,
   type = "website",
 }: PageMetadataOptions): Metadata {
-  const ogTitle = title ?? "Aditya Gupta — Full Stack Developer";
+  const ogTitle = title ?? profile.title;
 
   return {
     ...(title ? { title } : {}),
