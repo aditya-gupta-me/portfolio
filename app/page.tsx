@@ -1,17 +1,37 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { siX } from "simple-icons";
+import {
+  siFastapi,
+  siMongodb,
+  siNextdotjs,
+  siNodedotjs,
+  siPostgresql,
+  siPython,
+  siReact,
+  siTypescript,
+  siX,
+} from "simple-icons";
 import PageContainer from "@/components/PageContainer";
 import ExperienceSection from "@/components/ExperienceSection";
 import CopyButton from "@/components/CopyButton";
 import FeaturedProjects from "@/components/FeaturedProjects";
-import TechChip from "@/components/TechChip";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { profile } from "@/data/profile";
 import { workExperiences } from "@/data/work";
 import { createPageMetadata } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
+
+const CORE_STACK_ICONS: Record<string, string> = {
+  Python: siPython.path,
+  FastAPI: siFastapi.path,
+  TypeScript: siTypescript.path,
+  "Node.js": siNodedotjs.path,
+  "Next.js": siNextdotjs.path,
+  PostgreSQL: siPostgresql.path,
+  MongoDB: siMongodb.path,
+  React: siReact.path,
+};
 
 export const metadata: Metadata = createPageMetadata({
   description: profile.metaDescription,
@@ -190,9 +210,31 @@ export default function About() {
               </Link>
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {profile.coreStack.map((name) => (
-                <TechChip key={name} technology={{ name }} />
-              ))}
+              {profile.coreStack.map((name) => {
+                const iconPath = CORE_STACK_ICONS[name];
+                return (
+                  <span
+                    key={name}
+                    className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border border-black/10 dark:border-white/15 bg-black/[0.02] dark:bg-white/[0.03] text-xs font-medium text-muted leading-4 whitespace-nowrap"
+                  >
+                    {iconPath && (
+                      <svg
+                        role="img"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        width="12"
+                        height="12"
+                        fill="currentColor"
+                        className="opacity-70 flex-shrink-0"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path d={iconPath} />
+                      </svg>
+                    )}
+                    {name}
+                  </span>
+                );
+              })}
             </div>
           </div>
         </div>
