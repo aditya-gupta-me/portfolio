@@ -12,9 +12,8 @@ export const profile = {
   title: "Aditya Gupta — Backend & Full-Stack Engineer",
   tagline: "Backend & full-stack engineer building resilient, AI-powered systems",
   summary:
-    "I design and own features end to end, from data model and APIs to the product on top. " +
-    "Most recently built a GenAI backend with model fallbacks at Aarvasa, and now building Prism, " +
-    "a cloud IDE with an AI coding agent.",
+    "I design & own features end to end, from data model & APIs to the product on top. " +
+    "Most recently built a GenAI backend with model fallbacks at Aarvasa, & now building ATS, a multi-tenant applicant tracking system with background resume parsing.",
   metaDescription:
     "Backend & full-stack engineer in India building resilient, AI-powered systems. " +
     "Open to Backend, Software Engineer and Full-Stack roles. Available immediately.",
