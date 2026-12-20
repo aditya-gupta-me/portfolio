@@ -3,12 +3,14 @@ import * as icons from 'simple-icons';
 import PageContainer from '@/components/PageContainer';
 import { AnimatedSection } from '@/components/AnimatedSection';
 import { skills, type SkillEntry } from '@/data/skills';
+import { createPageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Skills',
   description:
     'The full technical stack I work with — languages, frameworks, databases, and tools.',
-};
+  path: '/skills',
+});
 
 const categories: { key: SkillEntry['category']; label: string }[] = [
   { key: 'languages', label: 'Languages' },

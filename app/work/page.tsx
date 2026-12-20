@@ -4,20 +4,15 @@ import PageContainer from "@/components/PageContainer";
 import WorkEntryCard from "@/components/WorkEntryCard";
 import { AnimatedSection } from "@/components/AnimatedSection";
 import { formatRole, workExperiences } from "@/data/work";
+import { createPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: "Work Experience",
   description:
     "A full overview of my professional work experience, roles, and the technologies I have worked with.",
-  alternates: { canonical: "/work" },
-  openGraph: {
-    title: "Work Experience",
-    description:
-      "A full overview of my professional work experience, roles, and the technologies I have worked with.",
-    url: "https://adityaguptadev.me/work",
-    type: "profile",
-  },
-};
+  path: "/work",
+  type: "profile",
+});
 
 export default function WorkPage() {
   const jsonLd = {

@@ -12,9 +12,7 @@ import { ArchitectureSection } from '@/components/project/ArchitectureSection';
 import { DecisionsSection } from '@/components/project/DecisionsSection';
 import { ProjectCta } from '@/components/project/ProjectCta';
 import { projects } from '@/data/projects';
-
-const SITE_URL = 'https://adityaguptadev.me';
-const SITE_AUTHOR = 'Aditya Gupta';
+import { SITE_AUTHOR, SITE_URL } from '@/lib/site';
 
 // Pre-render all slugs at build time
 export async function generateStaticParams() {

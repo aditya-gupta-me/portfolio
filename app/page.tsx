@@ -10,6 +10,14 @@ import { siX } from 'simple-icons';
 
 import { projects } from "@/data/projects";
 import { workExperiences } from "@/data/work";
+import { createPageMetadata } from "@/lib/metadata";
+import { SITE_URL } from "@/lib/site";
+
+export const metadata: Metadata = createPageMetadata({
+  description:
+    "Full Stack Developer building production-ready web applications with TypeScript, React, Next.js, Node.js, and PostgreSQL. Based in India, open to opportunities.",
+  path: "/",
+});
 
 const AVAILABLE = true;
 
@@ -26,8 +34,8 @@ const jsonLd = {
   name: "Aditya Gupta",
   jobTitle: "Full Stack Developer",
   description: "Open to full-stack and frontend opportunities.",
-  image: "https://www.adityaguptadev.me/avatar.webp",
-  url: "https://www.adityaguptadev.me/",
+  image: `${SITE_URL}/avatar.webp`,
+  url: `${SITE_URL}/`,
   sameAs: [
     "https://github.com/aditya-gupta-me",
     "https://linkedin.com/in/aditya-gupta-irl",

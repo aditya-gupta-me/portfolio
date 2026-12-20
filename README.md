@@ -2,7 +2,7 @@
 
 Personal portfolio and technical writing showcase for Aditya Gupta, built with Next.js 15, React 19, TypeScript, and Tailwind CSS.
 
-**Live Site:** [https://adityaguptadev.me](https://adityaguptadev.me)
+**Live Site:** [https://adityagupta.me](https://adityagupta.me)
 
 ---
 

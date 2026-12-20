@@ -2,17 +2,13 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import PageContainer from '@/components/PageContainer';
 import { projects } from '@/data/projects';
+import { createPageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createPageMetadata({
   title: 'Projects',
   description: "A showcase of things I've built — web apps, tools, and experiments.",
-  alternates: { canonical: '/projects' },
-  openGraph: {
-    title: 'Projects',
-    description: "A showcase of things I've built — web apps, tools, and experiments.",
-    url: '/projects',
-  },
-};
+  path: '/projects',
+});
 
 const STATUS_LABEL: Record<'live' | 'in-progress' | 'archived', string> = {
   live: 'Live',
