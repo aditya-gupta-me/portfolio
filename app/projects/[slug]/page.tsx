@@ -118,7 +118,7 @@ export default async function ProjectPage({
 
         {/* 4. Overview */}
         <ProjectSection title="Overview">
-          <div className="space-y-4 text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
+          <div className="space-y-4 text-sm text-body leading-relaxed max-w-[68ch] text-pretty">
             {project.fullDescription.split('\n\n').map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
@@ -128,7 +128,7 @@ export default async function ProjectPage({
         {/* 5. What I built */}
         {project.highlights.length > 0 && (
           <ProjectSection title="What I built">
-            <ul className="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
+            <ul className="list-disc pl-5 space-y-2 text-sm text-body leading-relaxed max-w-[68ch] text-pretty">
               {project.highlights.map((highlight, i) => (
                 <li key={i}>{highlight}</li>
               ))}
@@ -149,7 +149,7 @@ export default async function ProjectPage({
         {/* 8. Results (renders only when present) */}
         {project.results && project.results.length > 0 && (
           <ProjectSection title="Results">
-            <ul className="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
+            <ul className="list-disc pl-5 space-y-2 text-sm text-body leading-relaxed max-w-[68ch] text-pretty">
               {project.results.map((result, i) => (
                 <li key={i}>{result}</li>
               ))}

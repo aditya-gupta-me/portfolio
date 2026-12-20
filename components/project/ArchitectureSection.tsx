@@ -58,7 +58,7 @@ export function ArchitectureSection({ architecture }: { architecture: Architectu
     <ProjectSection title="Architecture">
       <div className="space-y-4">
         {hasSummary && (
-          <div className="space-y-4 text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
+          <div className="space-y-4 text-sm text-body leading-relaxed max-w-[68ch] text-pretty">
             {architecture.summary.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>
             ))}
@@ -68,7 +68,7 @@ export function ArchitectureSection({ architecture }: { architecture: Architectu
         {architecture.diagram && <ProjectFigure image={architecture.diagram} />}
 
         {hasComponents && architecture.components && (
-          <ul className="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
+          <ul className="list-disc pl-5 space-y-2 text-sm text-body leading-relaxed max-w-[68ch] text-pretty">
             {architecture.components.map((component, i) => (
               <li key={i}>
                 <span className="font-medium text-black dark:text-white">{component.name}:</span>{' '}

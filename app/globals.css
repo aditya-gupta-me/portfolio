@@ -4,10 +4,12 @@
 @tailwind utilities;
 
 :root {
-  --color-muted: rgba(0, 0, 0, 0.6); /* 5.63:1 on #FAF9F7 */
+  --color-body: rgba(0, 0, 0, 0.8); /* 12.22:1 on #FAF9F7 */
+  --color-muted: rgba(0, 0, 0, 0.6); /* 5.66:1 on #FAF9F7 */
 }
 
 .dark {
+  --color-body: rgba(255, 255, 255, 0.8); /* 12.58:1 on #0a0a0a */
   --color-muted: rgba(255, 255, 255, 0.6); /* 7.30:1 on #0a0a0a */
 }
 

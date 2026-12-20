@@ -34,10 +34,10 @@ export default function ProjectRow({
       data-umami-event-source={source}
     >
       <div className="flex flex-wrap justify-between items-baseline gap-x-4 gap-y-1 mb-1">
-        <Heading className="text-sm font-semibold text-black dark:text-white group-hover:underline underline-offset-4 decoration-black/30 dark:decoration-white/30">
+        <Heading className="text-[15px] font-semibold text-black dark:text-white leading-snug group-hover:underline underline-offset-4 decoration-black/30 dark:decoration-white/30">
           {project.title}
         </Heading>
-        <span className="flex items-center gap-1.5 text-xs text-muted whitespace-nowrap flex-shrink-0">
+        <span className="flex items-center gap-1.5 text-meta text-muted whitespace-nowrap flex-shrink-0">
           <span
             className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${STATUS_DOT[project.status]}`}
             aria-hidden="true"
@@ -46,12 +46,12 @@ export default function ProjectRow({
         </span>
       </div>
 
-      <p className="text-xs text-muted leading-relaxed max-w-[68ch] text-pretty mb-2">
+      <p className="text-sm text-body leading-relaxed max-w-[68ch] text-pretty mb-2">
         {project.description}
       </p>
 
       {project.tech.length > 0 && (
-        <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-muted">
+        <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-meta text-muted">
           {project.tech.map((item, i) => (
             <span key={item} className="inline-flex items-center gap-1.5 whitespace-nowrap">
               {item}

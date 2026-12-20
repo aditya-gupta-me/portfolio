@@ -52,12 +52,12 @@ export function ProjectHeader({ project }: { project: ProjectEntry }) {
         <StatusBadge status={project.status} />
       </div>
 
-      <p className="text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
+      <p className="text-base leading-normal text-body max-w-[68ch] text-pretty">
         {project.description}
       </p>
 
       {metaParts.length > 0 && (
-        <p className="text-xs text-muted">
+        <p className="text-meta text-muted">
           {metaParts.join(' · ')}
         </p>
       )}

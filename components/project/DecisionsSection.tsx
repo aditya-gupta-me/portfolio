@@ -58,7 +58,7 @@ export function DecisionsSection({ decisions }: { decisions: TechnicalDecision[]
             <h3 className="text-sm font-medium text-black dark:text-white leading-snug text-pretty">
               {decision.title}
             </h3>
-            <dl className="space-y-1.5 text-sm text-muted leading-relaxed text-pretty">
+            <dl className="space-y-1.5 text-sm text-body leading-relaxed text-pretty">
               {decision.considered && (
                 <div>
                   <dt className="inline font-medium text-black dark:text-white">Considered: </dt>

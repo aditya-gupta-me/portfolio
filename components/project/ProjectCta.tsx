@@ -3,7 +3,7 @@ import { profile } from '@/data/profile';
 
 export function ProjectCta() {
   return (
-    <p className="text-xs text-muted">
+    <p className="text-meta text-muted">
       Interested?{' '}
       <Link
         href="/resume"
