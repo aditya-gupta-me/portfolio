@@ -41,7 +41,7 @@ export default function SkillsPage() {
           {/* Page heading */}
           <div className="mb-8 animate-fade-up" style={{ animationDelay: '0ms' }}>
             <h1 className="text-2xl font-bold">Skills</h1>
-            <p className="text-sm text-black/50 dark:text-white/40 mt-1">
+            <p className="text-sm text-muted mt-1">
               A complete overview of the technologies and tools I work with.
             </p>
           </div>
@@ -58,7 +58,7 @@ export default function SkillsPage() {
               return (
                 <AnimatedSection key={category.key}>
                   <section className="mb-8">
-                    <p className="text-xs text-black/40 dark:text-white/50 mb-3">
+                    <p className="text-xs text-muted mb-3">
                       {category.label}
                     </p>
                     <div className="flex flex-wrap gap-2">

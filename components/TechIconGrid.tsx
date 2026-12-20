@@ -29,7 +29,7 @@ export default function TechIconGrid({
             <svg
               role="img"
               viewBox="0 0 24 24"
-              className="w-5 h-5 fill-current text-black/60 dark:text-white/60 group-hover/tech:text-black dark:group-hover/tech:text-white transition-colors"
+              className="w-5 h-5 fill-current text-muted group-hover/tech:text-black dark:group-hover/tech:text-white transition-colors"
               xmlns="http://www.w3.org/2000/svg"
             >
               <path d={iconData.path} />

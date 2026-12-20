@@ -49,16 +49,16 @@ function FeaturedArticleBlock({
           </h2>
         </a>
 
-        <p className="text-xs text-black/40 dark:text-white/40 mb-3">
+        <p className="text-xs text-muted mb-3">
           {formatDate(post.publishedAt)}&nbsp;·&nbsp;{post.readingTime} min read
         </p>
 
-        <p className="text-xs text-black/60 dark:text-white/60 leading-relaxed mb-4 max-w-prose">
+        <p className="text-xs text-muted leading-relaxed mb-4 max-w-prose">
           {post.description}
         </p>
 
         {post.tags.length > 0 && (
-          <p className="text-xs text-black/40 dark:text-white/40 mb-4">
+          <p className="text-xs text-muted mb-4">
             {post.tags.map((tag, i) => (
               <span key={tag}>
                 {tag}
@@ -122,7 +122,7 @@ function CompactArticleRow({
           </span>
           <span
             className="
-              text-xs text-black/40 dark:text-white/40 shrink-0
+              text-xs text-muted shrink-0
               flex items-center gap-1
             "
           >
@@ -136,11 +136,11 @@ function CompactArticleRow({
           </span>
         </div>
 
-        <p className="text-xs text-black/50 dark:text-white/50 mb-1">
+        <p className="text-xs text-muted mb-1">
           {post.description}
         </p>
 
-        <p className="text-xs text-black/35 dark:text-white/35 mb-3">
+        <p className="text-xs text-muted mb-3">
           {post.tags.join(' · ')}&nbsp;·&nbsp;{post.readingTime} min read
         </p>
 
@@ -177,7 +177,7 @@ export default function BlogPage() {
         {/* Page header */}
         <div className="mb-10">
           <h1 className="text-sm font-semibold mb-1">Writing</h1>
-          <p className="text-xs text-black/50 dark:text-white/50 max-w-sm">
+          <p className="text-xs text-muted max-w-sm">
             Technical articles on full-stack development, software architecture,
             and things I learn building real projects.
           </p>
@@ -200,7 +200,7 @@ export default function BlogPage() {
         {remaining.length > 0 && (
           <div>
             {featured.length > 0 && (
-              <p className="text-xs text-black/30 dark:text-white/30 mb-4">
+              <p className="text-xs text-muted mb-4">
                 More articles
               </p>
             )}
@@ -218,7 +218,7 @@ export default function BlogPage() {
 
         {/* Empty state (no posts at all) */}
         {blogPosts.length === 0 && (
-          <p className="text-xs text-black/40 dark:text-white/40">
+          <p className="text-xs text-muted">
             Articles coming soon.
           </p>
         )}

@@ -54,7 +54,7 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row md:justify-between gap-10">
             {/* NAVIGATE Column */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-semibold tracking-wider text-black/50 dark:text-white/50 uppercase">
+              <h3 className="text-xs font-semibold tracking-wider text-muted uppercase">
                 Navigate
               </h3>
               <nav
@@ -65,7 +65,7 @@ export default function Footer() {
                   <Link
                     key={link.route}
                     href={link.route}
-                    className="text-sm font-medium text-black/60 dark:text-white/60 hover:text-black dark:hover:text-white hover:underline underline-offset-4 decoration-black/20 dark:decoration-white/20 transition-all"
+                    className="text-sm font-medium text-muted hover:text-black dark:hover:text-white hover:underline underline-offset-4 decoration-black/20 dark:decoration-white/20 transition-all"
                     data-umami-event="nav_clicked"
                     data-umami-event-destination={link.label.toLowerCase()}
                     data-umami-event-location="footer"
@@ -78,7 +78,7 @@ export default function Footer() {
 
             {/* CONNECT Column */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-xs font-semibold tracking-wider text-black/50 dark:text-white/50 uppercase">
+              <h3 className="text-xs font-semibold tracking-wider text-muted uppercase">
                 Connect
               </h3>
               <div className="grid grid-cols-3 gap-2">
@@ -89,7 +89,7 @@ export default function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={social.platform}
-                    className="flex items-center justify-center w-10 h-10 rounded-lg border border-black/10 dark:border-white/10 text-black/60 dark:text-white/60 hover:bg-black/5 dark:hover:bg-white/5 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30 transition-all overflow-hidden"
+                    className="flex items-center justify-center w-10 h-10 rounded-lg border border-black/10 dark:border-white/10 text-muted hover:bg-black/5 dark:hover:bg-white/5 hover:text-black dark:hover:text-white hover:border-black/30 dark:hover:border-white/30 transition-all overflow-hidden"
                     data-umami-event="social_clicked"
                     data-umami-event-platform={social.platform.toLowerCase().replace(' ', '')}
                     data-umami-event-location="footer"
@@ -120,7 +120,7 @@ export default function Footer() {
 
           {/* Bottom Bar */}
           <div className="text-center">
-            <small className="text-xs text-black/50 dark:text-white/50">
+            <small className="text-xs text-muted">
               © 2026 Aditya Gupta. All rights reserved.
             </small>
           </div>

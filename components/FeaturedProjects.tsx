@@ -28,13 +28,13 @@ export default function FeaturedProjects() {
                   {project.title}
                 </h3>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-black/40 dark:text-white/40">{project.year}</span>
-                  <i className="bx bx-right-arrow-alt text-black/50 dark:text-white/50 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                  <span className="text-xs text-muted">{project.year}</span>
+                  <i className="bx bx-right-arrow-alt text-muted opacity-0 group-hover:opacity-100 transition-opacity"></i>
                 </div>
               </div>
-              <p className="text-xs text-black/50 dark:text-white/50 mb-3">{project.description}</p>
+              <p className="text-xs text-muted mb-3">{project.description}</p>
               {project.tech && project.tech.length > 0 && (
-                <p className="text-xs text-black/40 dark:text-white/40">
+                <p className="text-xs text-muted">
                   {project.tech.join(' · ')}
                 </p>
               )}

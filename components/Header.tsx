@@ -33,7 +33,7 @@ export default function Header() {
                 className={`text-sm md:text-base font-medium transition-all ${
                   isActive
                     ? "text-black dark:text-white"
-                    : "text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white"
+                    : "text-muted hover:text-black dark:hover:text-white"
                 }`}
               >
                 {link.name}

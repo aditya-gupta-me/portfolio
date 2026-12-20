@@ -67,7 +67,7 @@ function StatusBadge({ status }: { status: 'live' | 'in-progress' | 'archived' }
     },
     archived: {
       dot: 'bg-black/30 dark:bg-white/30',
-      text: 'text-black/50 dark:text-white/40',
+      text: 'text-muted',
       border: 'border-black/10 dark:border-white/10',
       bg: 'bg-black/[0.02] dark:bg-white/[0.02]',
       label: 'Archived',
@@ -106,7 +106,7 @@ export default async function ProjectPage({
         <div className="animate-fade-up" style={{ animationDelay: '0ms' }}>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-1 text-xs text-black/40 dark:text-white/40 hover:text-black dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-1 text-xs text-muted hover:text-black dark:hover:text-white transition-colors"
             data-umami-event="cta_clicked"
             data-umami-event-cta_id="back_to_projects"
             data-umami-event-source_page={`project_${project.slug}`}
@@ -121,7 +121,7 @@ export default async function ProjectPage({
             <h1 className="text-lg font-semibold">{project.title}</h1>
             <StatusBadge status={project.status} />
           </div>
-          <p className="text-xs text-black/40 dark:text-white/40 mt-1">
+          <p className="text-xs text-muted mt-1">
             {project.year}
           </p>
         </div>
@@ -178,7 +178,7 @@ export default async function ProjectPage({
         <AnimatedSection>
           <div>
             <h2 className="text-sm font-semibold mb-3">Overview</h2>
-            <div className="space-y-4 text-sm text-black/60 dark:text-white/60 leading-relaxed">
+            <div className="space-y-4 text-sm text-muted leading-relaxed">
               {project.fullDescription.split('\n\n').map((paragraph, i) => (
                 <p key={i}>{paragraph}</p>
               ))}
@@ -191,7 +191,7 @@ export default async function ProjectPage({
           <AnimatedSection>
             <div>
               <h2 className="text-sm font-semibold mb-3">What I built</h2>
-              <ul className="list-disc pl-5 space-y-2 text-sm text-black/60 dark:text-white/60 leading-relaxed">
+              <ul className="list-disc pl-5 space-y-2 text-sm text-muted leading-relaxed">
                 {project.highlights.map((highlight, i) => (
                   <li key={i}>{highlight}</li>
                 ))}
@@ -243,7 +243,7 @@ export default async function ProjectPage({
             {prevProject ? (
               <Link
                 href={`/projects/${prevProject.slug}`}
-                className="text-xs text-black/40 dark:text-white/30 hover:text-black dark:hover:text-white transition-colors duration-150"
+                className="text-xs text-muted hover:text-black dark:hover:text-white transition-colors duration-150"
                 data-umami-event="project_navigated"
                 data-umami-event-direction="previous"
                 data-umami-event-from_slug={project.slug}
@@ -257,7 +257,7 @@ export default async function ProjectPage({
             {nextProject ? (
               <Link
                 href={`/projects/${nextProject.slug}`}
-                className="text-xs text-black/40 dark:text-white/30 hover:text-black dark:hover:text-white transition-colors duration-150"
+                className="text-xs text-muted hover:text-black dark:hover:text-white transition-colors duration-150"
                 data-umami-event="project_navigated"
                 data-umami-event-direction="next"
                 data-umami-event-from_slug={project.slug}
@@ -268,7 +268,7 @@ export default async function ProjectPage({
             ) : (
               <Link
                 href="/projects"
-                className="text-xs text-black/40 dark:text-white/30 hover:text-black dark:hover:text-white transition-colors duration-150"
+                className="text-xs text-muted hover:text-black dark:hover:text-white transition-colors duration-150"
                 data-umami-event="cta_clicked"
                 data-umami-event-cta_id="all_projects"
                 data-umami-event-source_page={`project_${project.slug}`}

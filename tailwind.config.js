@@ -5,6 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
+        muted: "var(--color-muted)",
         primary: {
           50: "#faf5ff",
           100: "#f3e8ff",

@@ -8,7 +8,7 @@ export default function TechStrip() {
 
   return (
     <div>
-      <p className="text-xs text-black/40 dark:text-white/40 mb-3">
+      <p className="text-xs text-muted mb-3">
         Technologies &amp; Frameworks
       </p>
       <div className="flex flex-wrap gap-2">
@@ -43,7 +43,7 @@ export default function TechStrip() {
         {hiddenCount > 0 && (
           <Link
             href="/skills"
-            className="text-xs text-black/40 dark:text-white/30 hover:text-black dark:hover:text-white transition-colors duration-150 self-center"
+            className="text-xs text-muted hover:text-black dark:hover:text-white transition-colors duration-150 self-center"
             data-umami-event="cta_clicked"
             data-umami-event-cta_id="skills_more"
             data-umami-event-source_page="home"

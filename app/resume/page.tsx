@@ -53,7 +53,7 @@ export default function ResumePage() {
             {!isLoaded && (
               <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/[0.02] dark:bg-white/[0.03] z-10">
                 <div className="w-8 h-8 rounded-full border-2 border-black/20 dark:border-white/20 border-t-black/60 dark:border-t-white/60 animate-spin" />
-                <p className="text-xs text-black/40 dark:text-white/40">Loading resume…</p>
+                <p className="text-xs text-muted">Loading resume…</p>
               </div>
             )}
 
@@ -72,10 +72,10 @@ export default function ResumePage() {
           /* Empty state — when DRIVE_FILE_ID is not set */
           <AnimatedSection>
             <div className="flex flex-col items-center justify-center gap-2 py-24 text-center rounded-lg border border-dashed border-black/10 dark:border-white/10">
-            <p className="text-sm text-black/60 dark:text-white/50">
+            <p className="text-sm text-muted">
               Resume preview not configured.
             </p>
-            <p className="text-xs text-black/40 dark:text-white/30">
+            <p className="text-xs text-muted">
               Set{' '}
               <code className="font-mono bg-black/5 dark:bg-white/10 px-1 py-0.5 rounded text-xs">
                 NEXT_PUBLIC_RESUME_DRIVE_ID
@@ -91,7 +91,7 @@ export default function ResumePage() {
 
         {/* Mobile fallback */}
         <AnimatedSection>
-          <p className="mt-3 text-center text-xs text-black/40 dark:text-white/30">
+          <p className="mt-3 text-center text-xs text-muted">
             Having trouble viewing?{' '}
             {DRIVE_FILE_ID && (
               <a

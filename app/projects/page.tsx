@@ -40,7 +40,7 @@ export default function ProjectsPage() {
         <div className="space-y-8 pb-12">
           <div className="animate-fade-up" style={{ animationDelay: '0ms' }}>
             <h1 className="text-lg font-semibold mb-2">Projects</h1>
-            <p className="text-black/50 dark:text-white/50 text-sm">
+            <p className="text-muted text-sm">
               A showcase of things I&apos;ve built: web apps, tools, and experiments.
             </p>
           </div>
@@ -61,7 +61,7 @@ export default function ProjectsPage() {
                       {project.title}
                     </h2>
                     <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="flex items-center gap-1.5 text-xs text-black/40 dark:text-white/40">
+                      <span className="flex items-center gap-1.5 text-xs text-muted">
                         {project.year}
                         <span
                           className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${project.status === 'live'
@@ -74,13 +74,13 @@ export default function ProjectsPage() {
                         />
                         <span className="sr-only">{project.status}</span>
                       </span>
-                      <i className="bx bx-right-arrow-alt text-black/50 dark:text-white/50 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                      <i className="bx bx-right-arrow-alt text-muted opacity-0 group-hover:opacity-100 transition-opacity"></i>
                     </div>
                   </div>
-                  <p className="text-xs text-black/50 dark:text-white/50 mb-2">
+                  <p className="text-xs text-muted mb-2">
                     {project.description}
                   </p>
-                  <p className="text-xs text-black/40 dark:text-white/40">
+                  <p className="text-xs text-muted">
                     {project.tech.join(' · ')}
                   </p>
                 </Link>

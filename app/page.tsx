@@ -68,7 +68,7 @@ export default function About() {
               <h1 className="text-2xl font-bold tracking-wide text-black dark:text-white">
                 Aditya Gupta
               </h1>
-              <p className="text-black/50 dark:text-white/50 text-sm flex flex-wrap items-center gap-x-1">
+              <p className="text-muted text-sm flex flex-wrap items-center gap-x-1">
                 Engineer &middot; Artist &middot; <CopyButton text="aditya.gupta.leads@gmail.com" />
               </p>
               {AVAILABLE && (
@@ -81,7 +81,7 @@ export default function About() {
           </div>
 
           {/* Bio */}
-          <p className="text-sm text-black/50 dark:text-white/50 mt-4 animate-fade-up" style={{ animationDelay: '80ms' }}>
+          <p className="text-sm text-muted mt-4 animate-fade-up" style={{ animationDelay: '80ms' }}>
             Love building cool stuff.
           </p>
 
@@ -101,7 +101,7 @@ export default function About() {
                 target={social.url.startsWith("mailto:") ? undefined : "_blank"}
                 rel={social.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
                 aria-label={social.name}
-                className="relative group/social text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white transition-colors"
+                className="relative group/social text-muted hover:text-black dark:hover:text-white transition-colors"
                 data-umami-event="social_clicked"
                 data-umami-event-platform={social.platform}
                 data-umami-event-location="hero"

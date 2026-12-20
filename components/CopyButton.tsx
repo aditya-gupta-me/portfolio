@@ -20,7 +20,7 @@ export default function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="inline-flex items-center justify-center p-1 rounded dark:hover:bg-white/10 transition-colors text-black/50 dark:text-white/50 hover:text-black dark:hover:text-white ml-1 relative group/copy"
+      className="inline-flex items-center justify-center p-1 rounded dark:hover:bg-white/10 transition-colors text-muted hover:text-black dark:hover:text-white ml-1 relative group/copy"
       aria-label="Copy to clipboard"
     >
       <span className="mr-1">Email</span>
