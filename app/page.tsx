@@ -1,146 +1,193 @@
-import Image from 'next/image';
+import Image from "next/image";
+import Link from "next/link";
 import type { Metadata } from "next";
+import { siX } from "simple-icons";
 import PageContainer from "@/components/PageContainer";
 import ExperienceSection from "@/components/ExperienceSection";
 import CopyButton from "@/components/CopyButton";
 import FeaturedProjects from "@/components/FeaturedProjects";
-import TechStrip from "@/components/TechStrip";
+import TechChip from "@/components/TechChip";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { siX } from 'simple-icons';
-
-import { projects } from "@/data/projects";
+import { profile } from "@/data/profile";
 import { workExperiences } from "@/data/work";
 import { createPageMetadata } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = createPageMetadata({
-  description:
-    "Full Stack Developer building production-ready web applications with TypeScript, React, Next.js, Node.js, and PostgreSQL. Based in India, open to opportunities.",
+  description: profile.metaDescription,
   path: "/",
 });
 
 const AVAILABLE = true;
 
-// Generate skills list dynamically
-const projectTags = projects.flatMap((p) => p.tech);
-const workTech = workExperiences.flatMap((w) => w.technologies.map((t) => t.name));
-const stripTech = ['TypeScript', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'Tailwind CSS']; // Tech strip list
-const uniqueSkills = Array.from(new Set([...projectTags, ...workTech, ...stripTech]));
-
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: "Aditya Gupta",
-  jobTitle: "Full Stack Developer",
-  description: "Open to full-stack and frontend opportunities.",
+  name: profile.name,
+  jobTitle: profile.jobTitle,
+  description: profile.metaDescription,
   image: `${SITE_URL}/avatar.webp`,
   url: `${SITE_URL}/`,
-  sameAs: [
-    "https://github.com/aditya-gupta-me",
-    "https://linkedin.com/in/aditya-gupta-irl",
-  ],
-  hasOccupation: workExperiences.length > 0 ? {
-    "@type": "Role",
-    roleName: workExperiences[0].role,
-    worksFor: {
-      "@type": "Organization",
-      name: workExperiences[0].company,
-    },
-    startDate: workExperiences[0].startDate,
-  } : undefined,
-  knowsAbout: uniqueSkills,
+  sameAs: profile.socials.map((s) => s.href),
+  hasOccupation:
+    workExperiences.length > 0
+      ? {
+          "@type": "Role",
+          roleName: workExperiences[0].role,
+          worksFor: {
+            "@type": "Organization",
+            name: workExperiences[0].company,
+          },
+          startDate: workExperiences[0].startDate,
+        }
+      : undefined,
+  knowsAbout: [...profile.coreStack],
 };
+
+const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+
+const availabilityLine = `Open to: ${profile.availability.roles.join(" · ")} · ${profile.availability.arrangement} · ${profile.availability.start}`;
 
 export default function About() {
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdHtml }}
       />
       <PageContainer>
         <div className="flex flex-col">
-          {/* Avatar and Name row */}
-          <div className="flex items-start gap-4 animate-fade-up" style={{ animationDelay: '0ms' }}>
-            <div className="w-24 h-24 flex-shrink-0">
+          {/* Avatar, Name, and Availability Pill */}
+          <div
+            className="flex items-center gap-4 animate-fade-up"
+            style={{ animationDelay: "0ms" }}
+          >
+            <div className="w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0">
               <Image
                 src="/avatar.webp"
-                alt="Aditya Gupta avatar"
+                alt={`${profile.name} avatar`}
                 width={96}
                 height={96}
                 className="w-full h-full rounded-full object-cover"
+                priority
               />
             </div>
             <div>
-              <h1 className="text-2xl font-bold tracking-wide text-black dark:text-white">
-                Aditya Gupta
+              <h1 className="text-2xl font-bold tracking-tight text-black dark:text-white">
+                {profile.name}
               </h1>
-              <p className="text-muted text-sm flex flex-wrap items-center gap-x-1">
-                Engineer &middot; Artist &middot; <CopyButton text="aditya.gupta.leads@gmail.com" />
-              </p>
               {AVAILABLE && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-green-500/25 bg-green-500/5 text-xs text-green-700 dark:text-green-400 mt-1.5 w-fit">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse flex-shrink-0" />
-                  Open to opportunities
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-green-500/25 bg-green-500/5 text-xs text-green-700 dark:text-green-400 mt-2 w-fit">
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse flex-shrink-0"
+                    aria-hidden="true"
+                  />
+                  {profile.availability.label}
                 </span>
               )}
             </div>
           </div>
 
-          {/* Bio */}
-          <p className="text-sm text-muted mt-4 animate-fade-up" style={{ animationDelay: '80ms' }}>
-            Love building cool stuff.
-          </p>
-
-          {/* Social Icons Row */}
-          <div className="flex flex-wrap items-center gap-5 mt-4 animate-fade-up" style={{ animationDelay: '160ms' }}>
-            {[
-              { name: "GitHub", icon: "bxl-github", url: "https://github.com/aditya-gupta-me", platform: "github" },
-              { name: "LinkedIn", icon: "bxl-linkedin", url: "https://linkedin.com/in/aditya-gupta-irl", platform: "linkedin" },
-              { name: "X", icon: "bxl-twitter", url: "https://x.com/heytheadee", platform: "twitter" },
-              { name: "Medium", icon: "bxl-medium", url: "https://medium.com/@aditya-gupta-dev", platform: "medium" },
-              { name: "Stack Overflow", icon: "bxl-stack-overflow", url: "https://stackoverflow.com/users/19718063/haptic?tab=profile", platform: "stackoverflow" },
-              { name: "Email", icon: "bx-envelope", url: "mailto:aditya.gupta.leads@gmail.com", platform: "email" },
-            ].map((social) => (
-              <a
-                key={social.name}
-                href={social.url}
-                target={social.url.startsWith("mailto:") ? undefined : "_blank"}
-                rel={social.url.startsWith("mailto:") ? undefined : "noopener noreferrer"}
-                aria-label={social.name}
-                className="relative group/social text-muted hover:text-black dark:hover:text-white transition-colors"
-                data-umami-event="social_clicked"
-                data-umami-event-platform={social.platform}
-                data-umami-event-location="hero"
-              >
-                {social.name === "X" ? (
-                  <span className="inline-flex items-center justify-center w-5 h-5">
-                    <svg
-                      role="img"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                      className="w-[14px] h-[14px]"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path d={siX.path} />
-                    </svg>
-                  </span>
-                ) : (
-                  <i className={`bx ${social.icon} text-xl`}></i>
-                )}
-                {/* CSS-only Tooltip */}
-                <span className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white dark:bg-white dark:text-black text-[10px] font-medium rounded opacity-0 group-hover/social:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
-                  {social.name}
-                  <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-black dark:border-t-white"></span>
-                </span>
-              </a>
-            ))}
+          {/* Tagline, Summary, Availability */}
+          <div
+            className="mt-5 space-y-3 animate-fade-up"
+            style={{ animationDelay: "80ms" }}
+          >
+            <p className="text-lg sm:text-xl font-medium leading-snug text-black dark:text-white max-w-[68ch] text-pretty">
+              {profile.tagline}
+            </p>
+            <p className="text-sm text-black dark:text-white leading-relaxed max-w-[68ch] text-pretty">
+              {profile.summary}
+            </p>
+            <p className="text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
+              {availabilityLine}
+            </p>
           </div>
 
-          {/* Tech Strip */}
-          <div className="mt-6 animate-fade-up" style={{ animationDelay: '240ms' }}>
-            <TechStrip />
+          {/* Primary Actions & Social Icons */}
+          <div
+            className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-5 animate-fade-up"
+            style={{ animationDelay: "160ms" }}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <Link
+                href="/resume"
+                className="inline-flex items-center justify-center h-10 px-4 text-xs font-medium rounded-full bg-black text-white dark:bg-white dark:text-black hover:bg-black/85 dark:hover:bg-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] transition-colors whitespace-nowrap"
+                data-umami-event="cta_clicked"
+                data-umami-event-cta_id="hero_resume"
+                data-umami-event-source_page="home"
+              >
+                Resume
+              </Link>
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center justify-center h-10 px-4 text-xs font-medium rounded-full border border-black/15 dark:border-white/15 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] transition-colors whitespace-nowrap"
+                data-umami-event="cta_clicked"
+                data-umami-event-cta_id="hero_email"
+                data-umami-event-source_page="home"
+              >
+                Email
+              </a>
+              <CopyButton text={profile.email} iconOnly />
+            </div>
+
+            <div className="flex items-center gap-0.5 -ml-2 sm:ml-0 sm:-mr-2">
+              {profile.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.ariaLabel}
+                  className="relative group/social inline-flex items-center justify-center min-w-[40px] min-h-[40px] rounded-full text-muted hover:text-black dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] transition-colors"
+                  data-umami-event="social_clicked"
+                  data-umami-event-platform={social.platform}
+                  data-umami-event-location="hero"
+                >
+                  {social.label === "X" ? (
+                    <span className="inline-flex items-center justify-center w-5 h-5">
+                      <svg
+                        role="img"
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        className="w-[14px] h-[14px]"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path d={siX.path} />
+                      </svg>
+                    </span>
+                  ) : (
+                    <i className={`bx ${social.icon} text-xl`} aria-hidden="true"></i>
+                  )}
+                  <span className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 px-2 py-1 bg-black text-white dark:bg-white dark:text-black text-[10px] font-medium rounded opacity-0 group-hover/social:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+                    {social.label}
+                    <span className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-black dark:border-t-white"></span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Core stack */}
+          <div className="mt-6 animate-fade-up" style={{ animationDelay: "240ms" }}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2.5">
+              <p className="text-xs text-muted">Core stack</p>
+              <Link
+                href="/skills"
+                className="text-xs text-muted hover:text-black dark:hover:text-white underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:decoration-black/50 dark:hover:decoration-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] rounded-sm transition-colors whitespace-nowrap"
+                data-umami-event="cta_clicked"
+                data-umami-event-cta_id="all_skills"
+                data-umami-event-source_page="home"
+              >
+                All skills →
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {profile.coreStack.map((name) => (
+                <TechChip key={name} technology={{ name }} />
+              ))}
+            </div>
           </div>
         </div>
 
@@ -151,7 +198,6 @@ export default function About() {
         <AnimatedSection>
           <ExperienceSection />
         </AnimatedSection>
-
       </PageContainer>
     </>
   );
