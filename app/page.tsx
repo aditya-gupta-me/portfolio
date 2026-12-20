@@ -46,7 +46,8 @@ const jsonLd = {
 
 const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
 
-const availabilityLine = `Open to: ${profile.availability.roles.join(" · ")} · ${profile.availability.arrangement} · ${profile.availability.start}`;
+const availabilityRoles = `Open to: ${profile.availability.roles.join(" · ")}`;
+const availabilityDetails = `${profile.availability.arrangement} · ${profile.availability.start}`;
 
 export default function About() {
   return (
@@ -90,26 +91,29 @@ export default function About() {
 
           {/* Tagline, Summary, Availability */}
           <div
-            className="mt-5 space-y-3 animate-fade-up"
+            className="mt-6 space-y-4 animate-fade-up"
             style={{ animationDelay: "80ms" }}
           >
-            <p className="text-lg sm:text-xl font-medium leading-snug text-black dark:text-white max-w-[68ch] text-pretty">
+            <p className="text-base font-medium leading-normal text-black dark:text-white max-w-[68ch] text-pretty">
               {profile.tagline}
             </p>
-            <p className="text-sm text-black dark:text-white leading-relaxed max-w-[68ch] text-pretty">
+            <p className="text-sm text-body leading-relaxed max-w-[68ch] text-pretty">
               {profile.summary}
             </p>
-            <p className="text-sm text-muted leading-relaxed max-w-[68ch] text-pretty">
-              {availabilityLine}
+            <p className="text-meta text-muted max-w-[68ch] text-pretty">
+              <span>{availabilityRoles}</span>
+              <span className="sm:hidden"> · </span>
+              <br className="hidden sm:inline" />
+              <span>{availabilityDetails}</span>
             </p>
           </div>
 
           {/* Primary Actions & Social Icons */}
           <div
-            className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-5 animate-fade-up"
+            className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-6 animate-fade-up"
             style={{ animationDelay: "160ms" }}
           >
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <Link
                 href="/resume"
                 className="inline-flex items-center justify-center h-10 px-4 text-xs font-medium rounded-full bg-black text-white dark:bg-white dark:text-black hover:bg-black/85 dark:hover:bg-white/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] transition-colors whitespace-nowrap"
@@ -119,16 +123,18 @@ export default function About() {
               >
                 Resume
               </Link>
-              <a
-                href={`mailto:${profile.email}`}
-                className="inline-flex items-center justify-center h-10 px-4 text-xs font-medium rounded-full border border-black/15 dark:border-white/15 text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] transition-colors whitespace-nowrap"
-                data-umami-event="cta_clicked"
-                data-umami-event-cta_id="hero_email"
-                data-umami-event-source_page="home"
-              >
-                Email
-              </a>
-              <CopyButton text={profile.email} iconOnly />
+              <div className="inline-flex items-center rounded-full border border-black/15 dark:border-white/15 overflow-hidden">
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="inline-flex items-center justify-center h-10 pl-4 pr-3 text-xs font-medium text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-black dark:focus-visible:ring-white transition-colors whitespace-nowrap"
+                  data-umami-event="cta_clicked"
+                  data-umami-event-cta_id="hero_email"
+                  data-umami-event-source_page="home"
+                >
+                  Email
+                </a>
+                <CopyButton text={profile.email} />
+              </div>
             </div>
 
             <div className="flex items-center gap-0.5 -ml-2 sm:ml-0 sm:-mr-2">
@@ -170,12 +176,12 @@ export default function About() {
           </div>
 
           {/* Core stack */}
-          <div className="mt-6 animate-fade-up" style={{ animationDelay: "240ms" }}>
+          <div className="mt-8 animate-fade-up" style={{ animationDelay: "240ms" }}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-2.5">
-              <p className="text-xs text-muted">Core stack</p>
+              <p className="text-meta text-muted">Core stack</p>
               <Link
                 href="/skills"
-                className="text-xs text-muted hover:text-black dark:hover:text-white underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:decoration-black/50 dark:hover:decoration-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] rounded-sm transition-colors whitespace-nowrap"
+                className="text-meta text-muted hover:text-black dark:hover:text-white underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:decoration-black/50 dark:hover:decoration-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] rounded-sm transition-colors whitespace-nowrap"
                 data-umami-event="cta_clicked"
                 data-umami-event-cta_id="all_skills"
                 data-umami-event-source_page="home"
