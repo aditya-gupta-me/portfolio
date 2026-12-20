@@ -1,14 +1,23 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import Image from 'next/image';
 import type { ArchitectureInfo, ProjectImage } from '@/data/projects';
 import { ProjectSection } from '@/components/project/ProjectSection';
 
 const FIGURE_SIZES = '(max-width: 672px) calc(100vw - 48px), 624px';
 
+function publicFileExists(src: string): boolean {
+  return fs.existsSync(path.join(process.cwd(), 'public', src));
+}
+
 function ProjectFigure({ image }: { image: ProjectImage }) {
+  if (!publicFileExists(image.src)) return null;
+  const hasDarkVariant = Boolean(image.srcDark && publicFileExists(image.srcDark));
+
   return (
     <figure className="pt-1">
       <div className="overflow-hidden rounded-lg border border-black/10 dark:border-white/10">
-        {image.srcDark ? (
+        {hasDarkVariant && image.srcDark ? (
           <>
             <Image
               src={image.src}

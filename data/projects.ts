@@ -45,6 +45,148 @@ export interface ProjectEntry {
 
 export const projects: ProjectEntry[] = [
   {
+    title: "Applicant Tracking System",
+    slug: "applicant-tracking-system",
+    description:
+      "A multi-tenant ATS with a background pipeline that turns uploaded PDF resumes into structured candidate data.",
+    fullDescription:
+      "This is a multi-tenant ATS built as a Turborepo monorepo with two frontends, an Express API and a background worker. Employers create an organization, invite recruiters and hiring managers by email, set up departments and a skills taxonomy, and publish jobs with weighted skill requirements. Candidates browse open roles on a separate Next.js portal and apply with a PDF resume.\n\nMost of the interesting work happens after someone submits an application. The API saves the application and an outbox event in a single transaction. A worker then publishes the event to RabbitMQ, reads the PDF, asks a locally hosted LLM for structured JSON, normalizes the skills, validates the result against a Zod schema and stores it. The scoring engine, the candidate profile tables and the recruiter review screens are still being built.",
+    highlights: [
+      "Transactional outbox, so an application and its parsing job are saved together or not at all",
+      "RabbitMQ retry queue and dead-letter queue, so failed jobs get retried and never silently vanish",
+      "LLM resume extraction with a skill normalization tool and full Zod validation of the output",
+      "Zod schemas shared across the API, the worker and both frontends",
+      "Separate auth for employers and candidates, with role-based membership inside each organization",
+    ],
+    tech: [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Express",
+      "Bun",
+      "PostgreSQL",
+      "Prisma",
+      "RabbitMQ",
+      "Zod",
+      "Better Auth",
+      "Turborepo",
+      "Tailwind CSS",
+      "Zustand",
+      "Docker",
+      "LM Studio",
+    ],
+    // TODO: replace with real screenshot paths.
+    images: [
+      "/projects/ats/hero.png",
+      "/projects/ats/jobs.png",
+      "/projects/ats/apply.png",
+    ],
+    status: "in-progress",
+    // TODO: add repoUrl once you have the final repository link.
+    // repoUrl: "https://github.com/aditya-gupta-me/<repo-name>",
+    year: 2026,
+    featured: true,
+    team: "Solo",
+    role: "Full stack developer",
+    heroAlt: "The recruiter portal of the ATS showing job postings",
+    heroCaption: "The recruiter portal, where teams manage jobs, skills and members.",
+
+    architecture: {
+      summary: [
+        "Four apps share five workspace packages. The hiring portal (React and Vite) is for employers and the careers portal (Next.js) is for candidates. Both talk to one Express API, which owns the main PostgreSQL database.",
+        "Candidate login runs on its own Better Auth instance with its own Postgres database, so candidate sessions stay away from employer workspace data.",
+        "An application is written to PostgreSQL together with an outbox event. A worker polls the outbox, publishes to RabbitMQ, then consumes the same queue to parse the resume and save the result on the extraction record.",
+      ],
+      components: [
+        {
+          name: "Hiring portal",
+          description:
+            "Employer app built with React, Vite, React Router and Zustand. Covers onboarding, invites, departments, skills and job postings.",
+        },
+        {
+          name: "Careers portal",
+          description:
+            "Candidate app built with Next.js. Lists public jobs, shows job details and takes PDF applications.",
+        },
+        {
+          name: "API",
+          description:
+            "Express 5 service using Better Auth and Prisma. Owns organizations, jobs and applications, and writes outbox events.",
+        },
+        {
+          name: "Worker",
+          description:
+            "A Bun process that dispatches outbox events and consumes the resume queue. It pulls text and links out of the PDF, calls the LLM and validates what comes back.",
+        },
+        {
+          name: "RabbitMQ",
+          description:
+            "Quorum queue for resume extraction, a 30 second retry queue and a dead-letter queue.",
+        },
+        {
+          name: "Shared packages",
+          description:
+            "Zod schemas, the skill normalization helper, the auth client and UI components, used by every app.",
+        },
+      ],
+      diagram: {
+        // TODO: export the architecture diagram and set the real size.
+        src: "/projects/ats/architecture.png",
+        srcDark: "/projects/ats/architecture-dark.png",
+        alt: "Diagram showing the two portals, the API, the outbox, RabbitMQ and the worker",
+        caption: "How an application travels from the careers portal to a parsed resume.",
+        width: 1600,
+        height: 1000,
+      },
+    },
+
+    decisions: [
+      {
+        title: "Transactional outbox with SKIP LOCKED polling",
+        considered: "Publishing to RabbitMQ directly inside the request handler.",
+        why: "If the broker is down, or the process dies between the database write and the publish, you get an application that never gets parsed. Saving an outbox event in the same transaction as the application closes that gap. The worker publishes it later and only marks it as sent after RabbitMQ confirms. Rows are claimed with FOR UPDATE SKIP LOCKED and a one minute lease, so more than one worker can poll without grabbing the same events.",
+        tradeoff:
+          "Parsing starts up to five seconds after submit because the worker polls. A crashed worker can cause a duplicate publish, which is why the consumer skips extractions that already succeeded. The claiming query is also raw SQL, since Prisma can't express it.",
+      },
+      {
+        title: "Delayed retries and a dead-letter queue",
+        considered: "Requeueing failed messages right away, or retrying inside the consumer.",
+        why: "A flaky LLM call shouldn't hammer the model in a tight loop. Transient errors go to a queue with a 30 second TTL that dead-letters back into the main queue, up to three retries. Permanent errors, like an unreadable file, go straight to the dead-letter queue and the extraction is marked as failed.",
+        tradeoff:
+          "The delay is fixed instead of exponential, and the topology has several moving parts: quorum queues, a retry queue and two dead-letter exchanges.",
+      },
+      {
+        title: "Stripping regex rules from the response schema",
+        considered: "Sending the full Zod-generated JSON schema as the structured output format.",
+        why: "Local inference engines compile the schema into a grammar, and the date and email patterns that Zod v4 generates made that step stall. I remove the pattern and format keywords before sending the schema, keep the structural rules, and then run the complete Zod validation on whatever the model returns.",
+        tradeoff:
+          "The model is no longer held to those formats while it generates, so a post-processing step has to fix partial dates and the final validation has to catch bad values.",
+      },
+      {
+        title: "Skill normalization as a tool call",
+        considered: "Cleaning up skill names in a separate pass after extraction.",
+        why: "The same normalizeSkillName function that cleans skills on the employer side is exposed to the model as a tool, so something like react.js comes back as react on both sides. The loop runs at most five rounds, and the last round turns tools off to force a final JSON answer.",
+        tradeoff: "Every tool round is another model call, which makes extraction slower.",
+      },
+      {
+        title: "Two databases for two kinds of users",
+        considered: "One user table with a role column.",
+        why: "Employer accounts and candidate accounts have different lifecycles. Giving candidates their own Better Auth instance and Postgres database means their sessions never touch employer workspace data.",
+        tradeoff:
+          "The apply endpoint is public for now and doesn't link back to the candidate's session, so the two sides aren't connected yet.",
+      },
+    ],
+
+    results: [
+      "Submitting an application returns right away. Resume parsing runs in the background, and each extraction has a status of pending, processing, succeeded or failed.",
+      "Transient failures retry up to three times on a 30 second delay. Permanent failures land in the dead-letter queue.",
+      "Parsed resumes come back as validated JSON with normalized skill names. Links hidden behind text labels or icons in the PDF are passed to the model too.",
+      "The full employer flow works: sign up, create an organization, invite teammates, add departments and skills, publish a job.",
+      "Still in progress: saving parsed data into candidate tables, scoring candidates against a job, and the recruiter review screens.",
+    ],
+  },
+  {
     title: 'CodeHat',
     slug: 'codehat',
     description: 'Full-stack online coding platform that eliminates context switching for new coders.',
@@ -165,10 +307,10 @@ export const projects: ProjectEntry[] = [
     description:
       'Full-stack tutor discovery platform with geo-based search, session lifecycle management, and verified reviews.',
     fullDescription:
-      'NextTutor is a full-stack tutor discovery platform — originally conceived collaboratively, and fully designed, architected, and built by me. Students find verified tutors nearby, book sessions, and leave reviews without asking around for recommendations.\n\nThe discovery experience is built around location: tutors define a service radius, and students search by subject, distance, price, and rating using Google Places autocomplete and PostGIS-powered geospatial queries in Supabase. The platform manages the complete session lifecycle — request, accept/decline, start, complete, cancel — with role-specific dashboards for both student and tutor views. Authentication uses Supabase Auth with magic link and phone OTP. Row-level security policies are enforced on every database table, ensuring users can only ever access data they are authorised to see.',
+      'NextTutor is a comprehensive tutor discovery platform, conceptualised collaboratively and subsequently designed, architected, and developed by me. The platform enables students to locate verified tutors in their vicinity, schedule sessions, and submit reviews, thereby eliminating the need for informal recommendations. \n\nThe discovery mechanism is location-centric: tutors specify a service radius, while students conduct searches based on subject, distance, pricing, and ratings, facilitated by Google Places autocomplete and PostGIS-powered geospatial queries within Supabase. The platform oversees the entire session lifecycle-including requests, acceptances/declinations, commencement, completion, and cancellations-through role-specific dashboards tailored for students and tutors. Authentication is managed via Supabase Auth, incorporating magic links and phone OTPs. Furthermore, row-level security policies are implemented across all database tables, ensuring that users access only the data for which they are authorised.',
     highlights: [
       'Designed and built location-based tutor search using Google Places autocomplete, geocoding, and PostGIS distance queries against Supabase (PostgreSQL)',
-      'Implemented full session lifecycle management — request, accept/decline, start, complete, cancel — with separate dashboards for student and tutor roles',
+      'Implemented full session lifecycle management: request, accept/decline, start, complete, cancel, with separate dashboards for student and tutor roles',
       'Set up Supabase Auth with magic link and phone OTP, and enforced row-level security (RLS) policies across every database table',
       'Built a review system with star ratings, written reviews, a profanity filter, and helpful vote tracking',
     ],
@@ -195,7 +337,7 @@ export const projects: ProjectEntry[] = [
     ],
     tech: ['Next.js', 'React', 'TypeScript', 'Convex', 'Inngest', 'Google Gemini', 'Clerk', 'CodeMirror'],
     images: ['/images/projects/prism/hero.png'],
-    status: 'in-progress',
+    status: 'live',
     repoUrl: 'https://github.com/aditya-gupta-me/Prism',
     year: 2026,
     featured: true,
