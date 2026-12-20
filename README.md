@@ -49,9 +49,9 @@ All routes are prerendered as static HTML at build time (`output: export` compat
 Server Components are utilized across all layout and route containers to minimize client bundle overhead (~102 kB shared initial JS). Client-side execution (`'use client'`) is isolated to specific interactive leaves:
 - Header theme toggle (`next-themes`)
 - Copy-to-clipboard interactions (`CopyButton.tsx`)
-- Accordion expand/collapse (`WorkEntryCollapsible.tsx`; `WorkEntryCard.tsx` is a Server Component)
 - Scroll reveal animations (`useInView.ts` + `AnimatedSection.tsx`)
 - Viewport scroll depth tracking (`ScrollDepthTracker.tsx`)
+- Tracked links (`TrackedLink.tsx`)
 
 ### 3. Decoupled Data Layer
 Content is separated from presentation logic. Data files in `data/` act as typed single sources of truth:
@@ -97,7 +97,7 @@ portfolio/
 │   ├── skills/
 │   │   └── page.tsx             # Categorized skill directory
 │   └── work/
-│       └── page.tsx             # Work history with expandable entries
+│       └── page.tsx             # Work history page
 ├── components/                  # Reusable UI components
 │   ├── AnimatedSection.tsx      # Viewport reveal wrapper
 │   ├── CopyButton.tsx           # Clipboard copy button with status indicator
@@ -112,8 +112,7 @@ portfolio/
 │   ├── TechStrip.tsx                # Technology pill strip with link to skills
 │   ├── ThemeProvider.tsx            # Next-themes client wrapper
 │   ├── TrackedLink.tsx              # Client link with event tracking
-│   ├── WorkEntryCard.tsx            # Server Component work experience card
-│   └── WorkEntryCollapsible.tsx     # Client expand/collapse wrapper for work entries
+│   └── WorkEntryCard.tsx            # Server Component work experience card
 ├── data/                        # Typed data collections (Source of Truth)
 │   ├── blog.ts
 │   ├── projects.ts
