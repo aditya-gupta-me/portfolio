@@ -1,38 +1,38 @@
-"use client";
-
-import Link from "next/link";
-import { workExperiences } from "@/data/work";
+import { featuredWork } from "@/data/work";
 import WorkEntryCard from "./WorkEntryCard";
-import { trackEvent } from "@/lib/analytics";
+import { TrackedLink } from "./TrackedLink";
 
 export default function ExperienceSection() {
-  const previewExperiences = workExperiences.slice(0, 3);
+  if (featuredWork.length === 0) return null;
 
   return (
-    <section className="mt-12">
-      <h2 className="text-lg font-semibold mb-4">Experience</h2>
+    <section className="mt-12" aria-labelledby="experience-heading">
+      <h2 id="experience-heading" className="text-lg font-semibold mb-2">
+        Experience
+      </h2>
       <div className="flex flex-col">
-        {previewExperiences.map((entry, index) => (
-          <div key={`${entry.company}-${index}`}>
-            <WorkEntryCard entry={entry} variant="preview" />
-            {index < previewExperiences.length - 1 && (
-              <hr className="my-2 border-black/10 dark:border-white/10" />
+        {featuredWork.map((entry, index) => (
+          <div key={entry.id}>
+            <WorkEntryCard entry={entry} headingLevel={3} />
+            {index < featuredWork.length - 1 && (
+              <hr className="border-black/10 dark:border-white/10" />
             )}
           </div>
         ))}
       </div>
 
-      <div className="mt-8 flex justify-center">
-        <Link
+      <div className="mt-6 flex justify-center">
+        <TrackedLink
           href="/work"
-          onClick={() => trackEvent('cta_clicked', {
-            cta_id: 'view_work_history',
-            source_page: 'home',
-          })}
-          className="inline-flex items-center justify-center px-5 py-2 text-sm font-medium rounded-full border border-black/20 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+          eventName="cta_clicked"
+          eventData={{
+            cta_id: "view_work_history",
+            source_page: "home",
+          }}
+          className="inline-flex items-center justify-center px-5 py-2 text-sm font-medium rounded-full border border-black/20 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] transition-colors"
         >
           View full work history →
-        </Link>
+        </TrackedLink>
       </div>
     </section>
   );

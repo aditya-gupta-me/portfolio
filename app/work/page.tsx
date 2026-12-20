@@ -1,8 +1,9 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import PageContainer from "@/components/PageContainer";
 import WorkEntryCard from "@/components/WorkEntryCard";
 import { AnimatedSection } from "@/components/AnimatedSection";
-import { workExperiences } from "@/data/work";
+import { formatRole, workExperiences } from "@/data/work";
 
 export const metadata: Metadata = {
   title: "Work Experience",
@@ -26,7 +27,7 @@ export default function WorkPage() {
     itemListElement: workExperiences.map((entry, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      name: `${entry.role} at ${entry.company}`,
+      name: `${formatRole(entry)} at ${entry.company}`,
       description: entry.accomplishments[0] || "",
     })),
   };
@@ -38,25 +39,35 @@ export default function WorkPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <PageContainer>
-        <div className="space-y-8 pb-12">
+        <div className="space-y-6 pb-12">
           {/* Header */}
-          <div className="animate-fade-up" style={{ animationDelay: '0ms' }}>
-            <h1 className="text-lg font-semibold mb-2">Work Experience</h1>
-            <p className="text-black/50 dark:text-white/50 text-sm">
-              My work experiences across different companies and roles.
-            </p>
+          {/* Previous intro wording kept for revisit: "My work experiences across different companies and roles." */}
+          <div
+            className="flex flex-wrap items-baseline justify-between gap-4 animate-fade-up"
+            style={{ animationDelay: "0ms" }}
+          >
+            <h1 className="text-2xl font-bold tracking-tight text-black dark:text-white">
+              Work Experience
+            </h1>
+            <Link
+              href="/resume"
+              className="text-sm text-muted hover:text-black dark:hover:text-white underline underline-offset-4 decoration-black/20 dark:decoration-white/20 hover:decoration-black/50 dark:hover:decoration-white/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black dark:focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#FAF9F7] dark:focus-visible:ring-offset-[#0a0a0a] rounded-sm transition-colors whitespace-nowrap"
+              data-umami-event="nav_clicked"
+              data-umami-event-destination="resume"
+              data-umami-event-location="work_page"
+            >
+              View resume →
+            </Link>
           </div>
 
           {/* Entries list */}
           <div className="flex flex-col">
             {workExperiences.map((entry, index) => (
-              <AnimatedSection key={`${entry.company}-${index}`}>
-                <div className="pt-2 pb-2">
-                  <WorkEntryCard entry={entry} variant="full" />
-                  {index < workExperiences.length - 1 && (
-                    <hr className="my-4 border-black/10 dark:border-white/10" />
-                  )}
-                </div>
+              <AnimatedSection key={entry.id}>
+                <WorkEntryCard entry={entry} headingLevel={2} />
+                {index < workExperiences.length - 1 && (
+                  <hr className="border-black/10 dark:border-white/10" />
+                )}
               </AnimatedSection>
             ))}
           </div>

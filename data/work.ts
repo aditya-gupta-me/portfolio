@@ -1,28 +1,89 @@
+export type WorkMode = "On-Site" | "Remote" | "Hybrid";
+export type EmploymentType =
+  | "Full-time"
+  | "Part-time"
+  | "Contract"
+  | "Freelance"
+  | "Intern";
+export type YearMonth = `${number}-${number}`; // "2025-10"
+
 export interface Technology {
   name: string;
-  icon?: string; // The slug for simple-icons (e.g., 'react', 'nodedotjs', 'nextdotjs', 'typescript')
+  icon?: string; // simple-icons slug
 }
 
 export interface WorkEntry {
+  id: string; // stable React key / anchor
   company: string;
-  role: string;
-  type: "On-Site" | "Remote" | "Hybrid";
-  location: string;
-  startDate: string;
-  endDate: string | "Present";
-  technologies: Technology[];
+  companyUrl?: string;
+  role: string; // job title only
+  employmentType: EmploymentType;
+  workMode: WorkMode; // replaces the old `type`
+  location?: string; // optional; omit for fully remote w/o a place
+  startDate: YearMonth;
+  endDate: YearMonth | "Present";
+  scope?: string; // one muted line under the role
+  summary?: string; // 1-2 plain-English sentences
   accomplishments: string[];
-  highlight?: string;
+  technologies: Technology[]; // rendered AFTER accomplishments
+  featured?: boolean; // homepage inclusion
+}
+
+const MONTH_NAMES = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec",
+] as const;
+
+export function formatYearMonth(value: YearMonth): string {
+  const [yearStr, monthStr] = value.split("-");
+  const monthIndex = Number(monthStr) - 1;
+  const monthName = MONTH_NAMES[monthIndex];
+  if (!monthName || !yearStr) return value;
+  return `${monthName} ${yearStr}`;
+}
+
+export function formatDateRange(
+  startDate: YearMonth,
+  endDate: YearMonth | "Present"
+): string {
+  const start = formatYearMonth(startDate);
+  const end = endDate === "Present" ? "Present" : formatYearMonth(endDate);
+  return `${start} – ${end}`;
+}
+
+export function formatWorkplace(
+  entry: Pick<WorkEntry, "workMode" | "location">
+): string {
+  if (!entry.location) return entry.workMode;
+  if (entry.location === entry.workMode) return entry.workMode;
+  return `${entry.location} (${entry.workMode})`;
+}
+
+export function formatRole(
+  entry: Pick<WorkEntry, "role" | "employmentType">
+): string {
+  return `${entry.role} · ${entry.employmentType}`;
 }
 
 export const workExperiences: WorkEntry[] = [
   {
+    id: "aarvasa",
     company: "Aarvasa",
-    role: "Backend Engineer | Intern",
-    type: "Remote",
-    location: "Remote",
-    startDate: "Oct 2025",
-    endDate: "Mar 2026",
+    role: "Backend Engineer",
+    employmentType: "Intern",
+    workMode: "Remote",
+    startDate: "2025-10",
+    endDate: "2026-03",
     technologies: [
       { name: "React", icon: "react" },
       { name: "Python", icon: "python" },
@@ -31,20 +92,23 @@ export const workExperiences: WorkEntry[] = [
       { name: "MongoDB", icon: "mongodb" },
       { name: "Pytest", icon: "pytest" },
       { name: "Postman", icon: "postman" },
-      { name: "MCP", icon: "modelcontextprotocol" }
+      { name: "MCP", icon: "modelcontextprotocol" },
     ],
     accomplishments: [
       "Engineered a GenAI pipeline using RAG and MCP for automated property queries, implementing a model orchestration system with fallback mechanisms that ensured 99.9% uptime.",
       "Achieved < 1ms data retrieval latency by architecting an intelligent caching layer and collaborated cross-functionally to integrate GenAI features and enhance full-stack system resilience.",
     ],
+    featured: true,
   },
   {
+    id: "contour-education",
     company: "Contour Education",
-    role: "Video Editor | Intern",
-    type: "Remote",
+    role: "Video Editor",
+    employmentType: "Intern",
+    workMode: "Remote",
     location: "Australia",
-    startDate: "Aug 2022",
-    endDate: "Jan 2023",
+    startDate: "2022-08",
+    endDate: "2023-01",
     technologies: [
       { name: "Davinci Resolve", icon: "davinciresolve" },
       { name: "Audacity", icon: "audacity" },
@@ -57,12 +121,14 @@ export const workExperiences: WorkEntry[] = [
     ],
   },
   {
+    id: "youth-india-foundation",
     company: "Youth India Foundation",
-    role: "Head of Video Editing | Intern",
-    type: "Remote",
+    role: "Head of Video Editing",
+    employmentType: "Intern",
+    workMode: "Remote",
     location: "Pune",
-    startDate: "Dec 2021",
-    endDate: "Feb 2022",
+    startDate: "2021-12",
+    endDate: "2022-02",
     technologies: [
       { name: "WonderShare Filmora", icon: "wondersharefilmora" },
       { name: "Figma", icon: "figma" },
@@ -75,3 +141,7 @@ export const workExperiences: WorkEntry[] = [
     ],
   },
 ];
+
+export const featuredWork: WorkEntry[] = workExperiences.filter(
+  (entry) => entry.featured
+);
