@@ -18,7 +18,7 @@ The architecture emphasizes static prerendering, minimal client-side JavaScript,
 
 | Category | Technology |
 |---|---|
-| **Framework** | Next.js 15.3 (App Router) |
+| **Framework** | Next.js 15.5 (App Router, `^15.3.4` in `package.json`) |
 | **UI Library** | React 19.1 |
 | **Language** | TypeScript 6.0 |
 | **Styling** | Tailwind CSS 3.4, PostCSS, Custom CSS Keyframes |
@@ -49,7 +49,7 @@ All routes are prerendered as static HTML at build time (`output: export` compat
 Server Components are utilized across all layout and route containers to minimize client bundle overhead (~102 kB shared initial JS). Client-side execution (`'use client'`) is isolated to specific interactive leaves:
 - Header theme toggle (`next-themes`)
 - Copy-to-clipboard interactions (`CopyButton.tsx`)
-- Accordion expand/collapse (`WorkEntryCard.tsx`)
+- Accordion expand/collapse (`WorkEntryCollapsible.tsx`; `WorkEntryCard.tsx` is a Server Component)
 - Scroll reveal animations (`useInView.ts` + `AnimatedSection.tsx`)
 - Viewport scroll depth tracking (`ScrollDepthTracker.tsx`)
 
@@ -67,7 +67,7 @@ Content is separated from presentation logic. Data files in `data/` act as typed
 
 ### 5. SEO & Structured Data
 - Root layout defines base OpenGraph, Twitter card metadata, and Schema.org `Person` JSON-LD structured data.
-- Project detail routes dynamically inject canonical URLs and OpenGraph tags via `generateMetadata()`.
+- Project detail routes dynamically inject per-page canonical URLs, OpenGraph/Twitter tags, and `SoftwareSourceCode` JSON-LD via `generateMetadata()` and server rendering. Each project page renders the title, status badge, pitch, meta line, links, and text-only `TechChip` stack above the hero image, followed by `Overview`, `What I built`, and conditional `Architecture`, `Technical decisions`, and `Results` sections.
 - Dynamic sitemap (`app/sitemap.ts`) and crawler directives (`app/robots.ts`) automatically map all static pages and project slugs.
 
 ---
@@ -107,11 +107,13 @@ portfolio/
 │   ├── Header.tsx               # Sticky navigation header with theme switch
 │   ├── PageContainer.tsx        # Standard width and padding layout wrapper
 │   ├── ScrollDepthTracker.tsx   # Milestone scroll depth tracking component
-│   ├── StatusBadge.tsx          # Project status indicator (Live, In Progress, Archived)
-│   ├── TechStrip.tsx            # Technology pill strip with link to skills
-│   ├── ThemeProvider.tsx        # Next-themes client wrapper
-│   ├── TrackedLink.tsx          # Client link with event tracking
-│   └── WorkEntryCard.tsx        # Expandable work experience row
+│   ├── project/                     # Project detail page server components (Header, Stack, Hero, Section, Architecture, Decisions, CTA)
+│   ├── TechChip.tsx                 # Text-only technology pill
+│   ├── TechStrip.tsx                # Technology pill strip with link to skills
+│   ├── ThemeProvider.tsx            # Next-themes client wrapper
+│   ├── TrackedLink.tsx              # Client link with event tracking
+│   ├── WorkEntryCard.tsx            # Server Component work experience card
+│   └── WorkEntryCollapsible.tsx     # Client expand/collapse wrapper for work entries
 ├── data/                        # Typed data collections (Source of Truth)
 │   ├── blog.ts
 │   ├── projects.ts
