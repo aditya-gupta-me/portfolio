@@ -27,11 +27,21 @@ export function createPageMetadata({
       description,
       url: path,
       type,
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: ogTitle,
+          type: "image/png",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: ogTitle,
       description,
+      images: ["/twitter-image"],
     },
   };
 }

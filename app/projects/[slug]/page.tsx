@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -31,7 +33,12 @@ export async function generateMetadata({
 
   const canonicalPath = `/projects/${project.slug}`;
   const heroImage = project.images?.[0];
+  const heroExists = Boolean(
+    heroImage && fs.existsSync(path.join(process.cwd(), 'public', heroImage))
+  );
   const heroAlt = project.heroAlt ?? `${project.title}: ${project.description}`;
+  const ogImageUrl = heroExists && heroImage ? heroImage : '/opengraph-image';
+  const twImageUrl = heroExists && heroImage ? heroImage : '/twitter-image';
 
   return {
     title: project.title,
@@ -44,15 +51,13 @@ export async function generateMetadata({
       description: project.description,
       url: canonicalPath,
       type: 'article',
-      images: heroImage
-        ? [{ url: heroImage, width: 1200, height: 630, alt: heroAlt }]
-        : [],
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: heroAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title: project.title,
       description: project.description,
-      images: heroImage ? [heroImage] : [],
+      images: [twImageUrl],
     },
   };
 }
