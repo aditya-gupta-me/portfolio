@@ -1,4 +1,25 @@
-import type { Technology } from './work';
+export interface ProjectImage {
+  src: string;
+  srcDark?: string;
+  alt: string;
+  caption?: string;
+  width: number;
+  height: number;
+}
+
+export interface ArchitectureInfo {
+  summary: string[];
+  components?: { name: string; description: string }[];
+  diagram?: ProjectImage;
+}
+
+export interface TechnicalDecision {
+  title: string;
+  considered?: string;
+  why: string;
+  tradeoff?: string;
+  images?: ProjectImage[];
+}
 
 export interface ProjectEntry {
   title: string;
@@ -7,13 +28,19 @@ export interface ProjectEntry {
   fullDescription: string;
   highlights: string[];
   tech: string[];
-  technologies: Technology[];
   images: string[];
   status: 'live' | 'in-progress' | 'archived';
   liveUrl?: string;
   repoUrl?: string;
   year: number;
   featured: boolean;
+  team?: 'Solo' | string;
+  role?: string;
+  heroAlt?: string;
+  heroCaption?: string;
+  architecture?: ArchitectureInfo;
+  decisions?: TechnicalDecision[];
+  results?: string[];
 }
 
 export const projects: ProjectEntry[] = [
@@ -29,13 +56,6 @@ export const projects: ProjectEntry[] = [
       'Implemented user authentication and code persistence with Firebase',
     ],
     tech: ['React', 'Express', 'Node.js', 'Firebase', 'MongoDB'],
-    technologies: [
-      { name: 'React', icon: 'react' },
-      { name: 'Express', icon: 'express' },
-      { name: 'Node.js', icon: 'nodedotjs' },
-      { name: 'Firebase', icon: 'firebase' },
-      { name: 'MongoDB', icon: 'mongodb' },
-    ],
     images: ['/images/projects/codehat/hero.png'],
     status: 'live',
     liveUrl: 'https://code-hat.vercel.app/',
@@ -55,10 +75,6 @@ export const projects: ProjectEntry[] = [
       'Integrated Cloudinary for secure medical document uploads (lab reports, prescriptions)',
     ],
     tech: ['React Native', 'Strapi', 'Clerk', 'Cloudinary'],
-    technologies: [
-      { name: 'React', icon: 'react' },
-      { name: 'Strapi', icon: 'strapi' },
-    ],
     images: ['/images/projects/heydoc/hero.png'],
     status: 'archived',
     repoUrl: 'https://github.com/aditya-gupta-me/heydoc',
@@ -77,12 +93,6 @@ export const projects: ProjectEntry[] = [
       'Packaged as a pip-installable Python library with Fernet symmetric encryption',
     ],
     tech: ['Python', 'Cryptography', 'Fernet', 'HTML'],
-    technologies: [
-      { name: 'Python', icon: 'python' },
-      { name: 'Cryptography', icon: 'cryptography' },
-      { name: 'Fernet', icon: 'fernet' },
-      { name: 'HTML', icon: 'html5' },
-    ],
     images: ['/images/projects/transform-crypt/hero.png'],
     status: 'archived',
     repoUrl: 'https://github.com/aditya-gupta-me/transform-crypt',
@@ -101,12 +111,6 @@ export const projects: ProjectEntry[] = [
       'Implemented email sharing with HTML-formatted summaries for team distribution',
     ],
     tech: ['React', 'TypeScript', 'Vite', 'Groq API', 'Node.js'],
-    technologies: [
-      { name: 'React', icon: 'react' },
-      { name: 'TypeScript', icon: 'typescript' },
-      { name: 'Vite', icon: 'vite' },
-      { name: 'Node.js', icon: 'nodedotjs' },
-    ],
     images: ['/images/projects/sumnote-ai/hero.png'],
     status: 'live',
     liveUrl: 'https://sumnote-ai.netlify.app/',
@@ -129,13 +133,6 @@ export const projects: ProjectEntry[] = [
       'Created a doctor appointment booking and scheduling system with profile management across both user roles',
     ],
     tech: ['React', 'Express', 'Node.js', 'MongoDB', 'Tailwind CSS'],
-    technologies: [
-      { name: 'React', icon: 'react' },
-      { name: 'Express', icon: 'express' },
-      { name: 'Node.js', icon: 'nodedotjs' },
-      { name: 'MongoDB', icon: 'mongodb' },
-      { name: 'Tailwind CSS', icon: 'tailwindcss' },
-    ],
     images: ['/images/projects/healthhive/hero.png'],
     status: 'archived',
     repoUrl: 'https://github.com/aditya-gupta-me/HealthHive',
@@ -155,13 +152,6 @@ export const projects: ProjectEntry[] = [
       'Implemented category filtering across Music, Gaming, Sports, and more, with a dark/light mode toggle built in Tailwind CSS and React 19',
     ],
     tech: ['React', 'Vite', 'Tailwind CSS', 'YouTube API', 'Express', 'Node.js'],
-    technologies: [
-      { name: 'React', icon: 'react' },
-      { name: 'Vite', icon: 'vite' },
-      { name: 'Tailwind CSS', icon: 'tailwindcss' },
-      { name: 'Express', icon: 'express' },
-      { name: 'Node.js', icon: 'nodedotjs' },
-    ],
     images: ['/images/projects/youtube-trends/hero.png'],
     status: 'live',
     liveUrl: 'https://youtubetrending.vercel.app/',
@@ -183,13 +173,6 @@ export const projects: ProjectEntry[] = [
       'Built a review system with star ratings, written reviews, a profanity filter, and helpful vote tracking',
     ],
     tech: ['Next.js', 'TypeScript', 'Supabase', 'PostgreSQL', 'Google Maps API', 'Tailwind CSS'],
-    technologies: [
-      { name: 'Next.js', icon: 'nextdotjs' },
-      { name: 'TypeScript', icon: 'typescript' },
-      { name: 'Supabase', icon: 'supabase' },
-      { name: 'Tailwind CSS', icon: 'tailwindcss' },
-      { name: 'Google Maps', icon: 'googlemaps' },
-    ],
     images: ['/images/projects/nexttutor/hero.png'],
     status: 'live',
     liveUrl: 'https://nexttutor.app/',
@@ -211,13 +194,6 @@ export const projects: ProjectEntry[] = [
       'Built GitHub repository import and export as resilient Inngest background jobs with full cancellation support, handling binary/text file separation and Convex blob storage',
     ],
     tech: ['Next.js', 'React', 'TypeScript', 'Convex', 'Inngest', 'Google Gemini', 'Clerk', 'CodeMirror'],
-    technologies: [
-      { name: 'Next.js', icon: 'nextdotjs' },
-      { name: 'React', icon: 'react' },
-      { name: 'TypeScript', icon: 'typescript' },
-      { name: 'Convex', icon: 'convex' },
-      { name: 'Clerk', icon: 'clerk' },
-    ],
     images: ['/images/projects/prism/hero.png'],
     status: 'in-progress',
     repoUrl: 'https://github.com/aditya-gupta-me/Prism',
